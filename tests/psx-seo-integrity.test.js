@@ -191,7 +191,7 @@ assert.ok(totalReturnDescription.length >= 70 && totalReturnDescription.length <
 assert.equal((totalReturnPage.match(/<meta name="description" content="([^"]*)"/i) || ['', ''])[1], totalReturnDescription, 'PSX total-return guide: meta description must be concise and free of duplicated fragments');
 assert.equal((totalReturnPage.match(/<meta property="og:description" content="([^"]*)"/i) || ['', ''])[1], totalReturnDescription, 'PSX total-return guide: Open Graph description must match the search snippet');
 assert.equal((totalReturnPage.match(/<meta name="twitter:description" content="([^"]*)"/i) || ['', ''])[1], totalReturnDescription, 'PSX total-return guide: Twitter description must match the search snippet');
-const totalReturnSchemas = [...totalReturnPage.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)].map(([, json]) => JSON.parse(json));
+const totalReturnSchemas = totalReturnPage.split('<script type="application/ld+json">').slice(1).map(part => JSON.parse(part.split('</script>')[0]));
 const totalReturnArticle = totalReturnSchemas.find(schema => schema['@type'] === 'Article');
 assert.ok(totalReturnArticle, 'PSX total-return guide: Article schema missing');
 assert.equal(totalReturnArticle.description, totalReturnDescription, 'PSX total-return guide: Article schema description must match the visible search snippet');
