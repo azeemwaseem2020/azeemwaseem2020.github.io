@@ -10,6 +10,7 @@ assert.match(page, /<meta name="description" content="[^"]{110,160}">/i, "specif
 assert.match(page, /<meta name="robots" content="index,follow/i, "page is indexable");
 assert.doesNotMatch(page, /noindex/i, "no noindex directive");
 assert.match(page, /<meta name="author" content="Abdul Qadir">/i, "canonical site author");
+assert.doesNotMatch(page, /Calcora Editorial Team/i, "remove generic editorial-team attribution");
 assert.equal((page.match(/<h1\b/gi) || []).length, 1, "one H1");
 assert.match(page, /Personal Loan Calculator Pakistan — Monthly Payment & Total Cost/i, "Pakistan-specific H1");
 assert.match(page, /Loan amount \(PKR\)/, "PKR amount input");
@@ -27,6 +28,7 @@ const faq = scripts.find(x => x["@type"] === "FAQPage");
 assert.ok(app, "SoftwareApplication schema");
 assert.equal(app.author?.name, "Abdul Qadir", "schema author");
 assert.equal(app.dateModified, "2026-12-01", "schema modification date");
+assert.equal(app.offers?.priceCurrency, "PKR", "Pakistan currency in application offer schema");
 assert.ok(faq?.mainEntity?.some(x => x.name === "Can I use this as a personal loan EMI calculator in Pakistan?"), "FAQ schema matches visible FAQ");
 
 const emi = readFileSync("loan-emi-calculator.html", "utf8");
