@@ -71,7 +71,7 @@ assert.throws(() => calculateXirr([
 
 
 assert.match(html, /Target allocation & rebalancing planner/, "portfolio rebalancing planner must be visible");
-assert.match(html, /<title>PSX Portfolio Calculator Pakistan \\| Calcora<\\/title>/, "concise title should retain the PSX portfolio page intent");
+assert.match(html, /<title>PSX Portfolio Calculator Pakistan \| Calcora<\/title>/, "concise title should retain the PSX portfolio page intent");
 assert.match(html, /<meta property="og:image" content="https:\/\/azeemwaseem2020\.github\.io\/og-image\.png">/, "social preview should use the existing site image");
 assert.match(inlineScript, /requiredNumber=selector=>\{const value=tr\.querySelector\(selector\)\.value\.trim\(\);return value===''\?NaN:Number\(value\)\}/, "blank required holding inputs must be rejected rather than silently treated as zero");
 assert.match(inlineScript, /Every CSV holding row must include shares, average cost, reference price and dividend per share/, "CSV import must reject missing required numeric cells");
