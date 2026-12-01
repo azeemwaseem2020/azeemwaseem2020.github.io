@@ -84,7 +84,7 @@ const loadApp = loadSchemas.find(schema => schema['@type'] === 'SoftwareApplicat
 assert.ok(loadApp, 'solar load SoftwareApplication schema exists');
 assert.equal(loadApp.name, 'Solar Load Calculator Pakistan | Panels & Battery | Calcora');
 assert.match(solarLoadPage, /<title>Solar Load Calculator Pakistan \| Panels & Battery \| Calcora<\/title>/);
-assert.match(solarLoadPage, /name="description" content="Use this solar load calculator to estimate household watts, daily kWh/);
+assert.match(solarLoadPage, /name="description" content="Estimate a solar load from monthly electricity units or appliance watts in Pakistan\. Calculate daily kWh, panel count, battery backup and inverter capacity\."/);
 assert.match(solarLoadPage, /https:\/\/globalsolaratlas\.info\//);
 assert.match(solarLoadPage, /Pakistan solar irradiation and PV-potential map data/);
 assert.doesNotMatch(solarLoadPage, /preliminary US home planning/);
@@ -110,7 +110,7 @@ assert.ok(inverterSchemas.some(schema => schema['@type'] === 'SoftwareApplicatio
 assert.match(solarHub, /href="solar-inverter-size-calculator\.html"/);
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 assert.match(sitemap, /<loc>https:\/\/azeemwaseem2020\.github\.io\/solar-inverter-size-calculator\.html<\/loc><lastmod>2026-11-19<\/lastmod>/);
-assert.match(sitemap, /solar-load-calculator\.html<\/loc><lastmod>2026-11-20<\/lastmod>/);
+assert.match(sitemap, /solar-load-calculator\.html<\/loc><lastmod>2026-12-01<\/lastmod>/);
 const inverterGuide = fs.readFileSync(new URL('../blog-solar-inverter-size-calculator.html', import.meta.url), 'utf8');
 assert.match(inverterGuide, /property="og:title" content="Solar Inverter Sizing Guide: kW, kVA &amp; Surge \| Calcora"/);
 assert.doesNotMatch(inverterGuide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
@@ -133,7 +133,7 @@ assert.match(solarLoadPage, /The battery estimate uses the separate “Load to b
 assert.match(solarLoadPage, /Optional: copy the estimated simultaneous running load into the separate battery-backup load input/);
 
 // Search Console query coverage: visible solar FAQs and concise Pakistan-first snippet.
-assert.match(solarLoadPage, /name="description" content="Use this solar load calculator to estimate household watts, daily kWh/);
+assert.match(solarLoadPage, /name="description" content="Estimate a solar load from monthly electricity units or appliance watts in Pakistan\. Calculate daily kWh, panel count, battery backup and inverter capacity\."/);
 assert.match(solarLoadPage, /How do I calculate the load for a solar system\?/);
 assert.match(solarLoadPage, /How do I calculate solar panel load from electricity units\?/);
 assert.match(solarLoadPage, /How do I calculate the load for an inverter\?/);
@@ -161,8 +161,8 @@ assert.match(solarLoadPage, /id="pakistan-units-reference"/);
 assert.match(solarLoadPage, /Pakistan solar system estimate by monthly electricity units/);
 assert.match(solarLoadPage, /450 units ÷ 30 = 15 kWh\/day/);
 assert.match(solarLoadPage, /How many solar panels do I need for 450 monthly electricity units in Pakistan\?/);
-assert.match(solarLoadPage, /Last updated: 20 November 2026/);
-assert.match(solarLoadPage, /article:modified_time" content="2026-11-20"/);
+assert.match(solarLoadPage, /Last updated: 1 December 2026/);
+assert.match(solarLoadPage, /article:modified_time" content="2026-12-01"/);
 assert.ok(loadSchemas.find(schema => schema['@type'] === 'FAQPage').mainEntity.some(item => item.name === 'How many solar panels do I need for 450 monthly electricity units in Pakistan?'));
 
 console.log('Solar load calculator inverter headroom checks passed.');
