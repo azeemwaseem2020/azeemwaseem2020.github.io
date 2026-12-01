@@ -49,7 +49,7 @@ const drawdownScripts = [...drawdownPage.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?
 assert.doesNotThrow(() => new vm.Script(drawdownScripts[drawdownScripts.length - 1]), 'PSX drawdown: calculator JavaScript must parse');
 
 const profitPage = fs.readFileSync(new URL('psx-calculator.html', root), 'utf8');
-assert.ok(profitPage.includes('<title>PSX Profit Calculator Pakistan | Net P/L &amp; Break-Even | Calcora</title>'), 'PSX profit page: title should preserve the primary profit intent');
+assert.ok(profitPage.includes('<title>PSX Profit Calculator Pakistan | Calcora</title>'), 'PSX profit page: concise title should preserve the primary profit intent');
 assert.ok(profitPage.includes('<h1>PSX Profit Calculator Pakistan — Net Profit, Loss & Break-Even</h1>'), 'PSX profit page: H1 should preserve the primary profit intent');
 assert.ok(profitPage.includes('https://www.nccpl.com.pk/cgt'), 'PSX profit page: official NCCPL CGT reference missing');
 assert.equal((profitPage.match(/property=['"]og:image:alt['"]/gi) || []).length, 1, 'PSX profit page: Open Graph image alt should not be duplicated');
