@@ -84,7 +84,7 @@ const loadApp = loadSchemas.find(schema => schema['@type'] === 'SoftwareApplicat
 assert.ok(loadApp, 'solar load SoftwareApplication schema exists');
 assert.equal(loadApp.name, 'Solar Load Calculator Pakistan | Panels & Battery | Calcora');
 assert.match(solarLoadPage, /<title>Solar Load Calculator Pakistan \| Panels & Battery \| Calcora<\/title>/);
-assert.match(solarLoadPage, /name="description" content="Use this solar load calculator to estimate household watts, daily kWh/);
+assert.match(solarLoadPage, /name="description" content="Estimate a solar load from monthly electricity units or appliance watts in Pakistan\. Calculate daily kWh, panel count, battery backup and inverter capacity\."/);
 assert.match(solarLoadPage, /https:\/\/globalsolaratlas\.info\//);
 assert.match(solarLoadPage, /Pakistan solar irradiation and PV-potential map data/);
 assert.doesNotMatch(solarLoadPage, /preliminary US home planning/);
@@ -133,7 +133,7 @@ assert.match(solarLoadPage, /The battery estimate uses the separate “Load to b
 assert.match(solarLoadPage, /Optional: copy the estimated simultaneous running load into the separate battery-backup load input/);
 
 // Search Console query coverage: visible solar FAQs and concise Pakistan-first snippet.
-assert.match(solarLoadPage, /name="description" content="Use this solar load calculator to estimate household watts, daily kWh/);
+assert.match(solarLoadPage, /name="description" content="Estimate a solar load from monthly electricity units or appliance watts in Pakistan\. Calculate daily kWh, panel count, battery backup and inverter capacity\."/);
 assert.match(solarLoadPage, /How do I calculate the load for a solar system\?/);
 assert.match(solarLoadPage, /How do I calculate solar panel load from electricity units\?/);
 assert.match(solarLoadPage, /How do I calculate the load for an inverter\?/);
