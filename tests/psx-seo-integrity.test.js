@@ -183,3 +183,15 @@ for (const question of ['How do I calculate the total amount invested in a PSX t
 assert.ok(psxPrimaryFaq.mainEntity.every(item => psxPrimaryPage.includes(item.acceptedAnswer.text)), 'PSX FAQ answers must match visible content');
 assert.ok(psxPrimaryPage.includes('Updated November 19, 2026'));
 assert.ok(psxPrimaryPage.includes('article:modified_time" content="2026-11-19"'));
+
+
+const totalReturnPage = fs.readFileSync(new URL('blog-psx-total-return.html', root), 'utf8');
+const totalReturnDescription = 'Calculate PSX total return from share-price changes, dividends and trading costs. Follow a worked example and break-even method.';
+assert.ok(totalReturnDescription.length >= 70 && totalReturnDescription.length <= 160, 'PSX total-return guide: description must fit a useful search snippet length');
+assert.equal((totalReturnPage.match(/<meta name="description" content="([^"]*)"/i) || ['', ''])[1], totalReturnDescription, 'PSX total-return guide: meta description must be concise and free of duplicated fragments');
+assert.equal((totalReturnPage.match(/<meta property="og:description" content="([^"]*)"/i) || ['', ''])[1], totalReturnDescription, 'PSX total-return guide: Open Graph description must match the search snippet');
+assert.equal((totalReturnPage.match(/<meta name="twitter:description" content="([^"]*)"/i) || ['', ''])[1], totalReturnDescription, 'PSX total-return guide: Twitter description must match the search snippet');
+const totalReturnSchemas = totalReturnPage.split('<script type="application/ld+json">').slice(1).map(part => JSON.parse(part.split('</script>')[0]));
+const totalReturnArticle = totalReturnSchemas.find(schema => schema['@type'] === 'Article');
+assert.ok(totalReturnArticle, 'PSX total-return guide: Article schema missing');
+assert.equal(totalReturnArticle.description, totalReturnDescription, 'PSX total-return guide: Article schema description must match the visible search snippet');
