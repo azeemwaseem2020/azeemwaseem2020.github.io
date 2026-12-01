@@ -45,7 +45,7 @@ const panelApp = panelSchemas.find(schema => schema['@type'] === 'SoftwareApplic
 assert.ok(panelApp, 'solar panel SoftwareApplication schema exists');
 assert.equal(panelApp.name, 'Solar Panel Calculator: Panel Count & Daily Output | Calcora');
 assert.equal(panelApp.url, 'https://azeemwaseem2020.github.io/solar-panel-calculator.html');
-assert.match(panelPage, /Last updated: 20 November 2026/);
+assert.match(panelPage, /Last updated: 1 December 2026/);
 assert.match(panelPage, /https:\/\/pvwatts\.nrel\.gov\//);
 assert.match(panelPage, /https:\/\/sam\.nrel\.gov\/photovoltaic/);
 assert.doesNotMatch(panelPage, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
@@ -161,8 +161,8 @@ assert.match(solarLoadPage, /id="pakistan-units-reference"/);
 assert.match(solarLoadPage, /Pakistan solar system estimate by monthly electricity units/);
 assert.match(solarLoadPage, /450 units ÷ 30 = 15 kWh\/day/);
 assert.match(solarLoadPage, /How many solar panels do I need for 450 monthly electricity units in Pakistan\?/);
-assert.match(solarLoadPage, /Last updated: 20 November 2026/);
-assert.match(solarLoadPage, /article:modified_time" content="2026-11-20"/);
+assert.match(solarLoadPage, /Last updated: 1 December 2026/);
+assert.match(solarLoadPage, /article:modified_time" content="2026-12-01"/);
 assert.ok(loadSchemas.find(schema => schema['@type'] === 'FAQPage').mainEntity.some(item => item.name === 'How many solar panels do I need for 450 monthly electricity units in Pakistan?'));
 
 console.log('Solar load calculator inverter headroom checks passed.');
