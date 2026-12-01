@@ -265,8 +265,8 @@ const mainFertilizerScript = mainFertilizer.split('<script>').at(-1).split('</sc
 assert.doesNotThrow(() => new Function(mainFertilizerScript), 'main fertilizer calculator JavaScript must parse without syntax errors');
 assert.ok(Math.abs(100 * 0.30 - 30) < 1e-9 && Math.abs(100 * 0.70 - 70) < 1e-9, '30/70 split schedule must preserve the total product quantity');
 assert.ok(Math.abs(30 * 0.46 - 13.8) < 1e-9 && Math.abs(70 * 0.46 - 32.2) < 1e-9, 'split schedule must preserve nutrient contribution from a 46% N product');
-assert.match(mainFertilizer, /Last updated:<\/strong> November 19, 2026/);
-assert.match(mainFertilizer, /article:modified_time" content="2026-11-19"/);
+assert.match(mainFertilizer, /Last updated:<\/strong> December 1, 2026/);
+assert.match(mainFertilizer, /article:modified_time" content="2026-12-01"/);
 console.log('Main fertilizer split schedule, validation, export, formula and freshness checks: PASS');
 assert.match(mainFertilizer, /function optimizeCostPlan\(\)/, 'target planner must include an explicit cost-aware solver');
 assert.match(mainFertilizer, /function solveLinearSystem\(matrix,vector\)/, 'optimizer must solve candidate nutrient-balance equations');
@@ -358,8 +358,8 @@ for (const question of primaryFaqQuestions) {
 }
 assert.ok(mainFertilizer.includes('20 ÷ 0.46 = about 43.48 kg of product per acre'));
 assert.ok(mainFertilizer.includes('28% nitrogen, 0% phosphate'));
-assert.ok(mainFertilizer.includes('Last updated:</strong> November 19, 2026'));
-assert.ok(mainFertilizer.includes('article:modified_time" content="2026-11-19"'));
+assert.ok(mainFertilizer.includes('Last updated:</strong> December 1, 2026'));
+assert.ok(mainFertilizer.includes('article:modified_time" content="2026-12-01"'));
 assert.ok(primaryFaq.mainEntity.every(item => mainFertilizer.includes(item.acceptedAnswer.text)), 'every FAQ schema answer must also be visible on the page');
 console.log('Fertilizer organic-search FAQ and schema alignment checks: PASS');
 
