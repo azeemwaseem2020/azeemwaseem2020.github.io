@@ -45,7 +45,7 @@ const panelApp = panelSchemas.find(schema => schema['@type'] === 'SoftwareApplic
 assert.ok(panelApp, 'solar panel SoftwareApplication schema exists');
 assert.equal(panelApp.name, 'Solar Panel Calculator: Panel Count & Daily Output | Calcora');
 assert.equal(panelApp.url, 'https://azeemwaseem2020.github.io/solar-panel-calculator.html');
-assert.match(panelPage, /Last updated: 1 December 2026/);
+assert.match(panelPage, /Last updated: 20 November 2026/);
 assert.match(panelPage, /https:\/\/pvwatts\.nrel\.gov\//);
 assert.match(panelPage, /https:\/\/sam\.nrel\.gov\/photovoltaic/);
 assert.doesNotMatch(panelPage, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
@@ -110,7 +110,7 @@ assert.ok(inverterSchemas.some(schema => schema['@type'] === 'SoftwareApplicatio
 assert.match(solarHub, /href="solar-inverter-size-calculator\.html"/);
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 assert.match(sitemap, /<loc>https:\/\/azeemwaseem2020\.github\.io\/solar-inverter-size-calculator\.html<\/loc><lastmod>2026-11-19<\/lastmod>/);
-assert.match(sitemap, /solar-load-calculator\.html<\/loc><lastmod>2026-11-20<\/lastmod>/);
+assert.match(sitemap, /solar-load-calculator\.html<\/loc><lastmod>2026-12-01<\/lastmod>/);
 const inverterGuide = fs.readFileSync(new URL('../blog-solar-inverter-size-calculator.html', import.meta.url), 'utf8');
 assert.match(inverterGuide, /property="og:title" content="Solar Inverter Sizing Guide: kW, kVA &amp; Surge \| Calcora"/);
 assert.doesNotMatch(inverterGuide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
