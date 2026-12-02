@@ -14,8 +14,8 @@ assert.ok(page.includes('<td>2.64 kWh/day</td><td>79.2 kWh</td>'));
 const question = 'How many units does a 550 W solar panel generate per day?';
 assert.ok(page.includes(question));
 assert.ok(faq.mainEntity.some(item => item.name === question), 'visible production FAQ is represented in FAQPage schema');
-assert.ok(page.includes('Last updated: 20 November 2026'));
-assert.ok(page.includes('article:modified_time" content="2026-11-20"'));
+assert.ok(page.includes('Last updated: 2 December 2026'));
+assert.ok(page.includes('article:modified_time" content="2026-12-02"'));
 
 assert.ok(Math.abs(0.55 * 4 * 0.8 - 1.76) < 1e-10);
 assert.ok(Math.abs(0.55 * 5 * 0.8 - 2.2) < 1e-10);
@@ -23,5 +23,15 @@ assert.ok(Math.abs(0.55 * 6 * 0.8 - 2.64) < 1e-10);
 assert.ok(Math.abs(2.2 * 30 - 66) < 1e-10);
 
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
-assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/solar-panel-calculator.html</loc><lastmod>2026-11-20</lastmod>'));
+assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/solar-panel-calculator.html</loc><lastmod>2026-12-02</lastmod>'));
+
+assert.ok(page.includes('href="solar-inverter-size-calculator.html">Solar Inverter Size Calculator</a>'), 'solar panel page links to inverter sizing');
+const calculators = fs.readFileSync(new URL('../calculators.html', import.meta.url), 'utf8');
+assert.ok(calculators.includes('href="solar-inverter-size-calculator.html"'), 'calculator library exposes inverter sizing');
+const categories = fs.readFileSync(new URL('../categories.html', import.meta.url), 'utf8');
+assert.ok(categories.includes('href="solar-inverter-size-calculator.html"'), 'solar category exposes inverter sizing');
+const prioritySitemap = fs.readFileSync(new URL('../sitemap-pakistan-priority.xml', import.meta.url), 'utf8');
+assert.ok(prioritySitemap.includes('https://azeemwaseem2020.github.io/solar-battery-calculator.html'), 'priority sitemap includes solar battery calculator');
+assert.ok(prioritySitemap.includes('https://azeemwaseem2020.github.io/solar-inverter-size-calculator.html'), 'priority sitemap includes solar inverter calculator');
+
 console.log('Solar panel 550 W generation examples and FAQ checks passed.');
