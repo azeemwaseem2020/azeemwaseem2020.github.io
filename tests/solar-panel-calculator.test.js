@@ -4,7 +4,9 @@ import fs from 'node:fs';
 const page = fs.readFileSync(new URL('../solar-panel-calculator.html', import.meta.url), 'utf8');
 
 const solarHub = fs.readFileSync(new URL('../solar-calculator-hub.html', import.meta.url), 'utf8');
-const solarHubTitle = solarHub.match(/<title>(.*?)<\\/title>/)?.[1] || '';
+const solarHubTitleStart = solarHub.indexOf("<title>");
+const solarHubTitleEnd = solarHub.indexOf("</title>");
+const solarHubTitle = solarHubTitleStart >= 0 && solarHubTitleEnd > solarHubTitleStart ? solarHub.slice(solarHubTitleStart + 7, solarHubTitleEnd) : "";
 assert.ok(solarHubTitle.length <= 60, 'solar hub title stays within the search snippet target');
 assert.ok(solarHubTitle.includes('Load, Panels, Battery & Inverter'), 'solar hub title retains the full system-planning topic');
 
