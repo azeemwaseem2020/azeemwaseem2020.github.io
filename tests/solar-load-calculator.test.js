@@ -82,8 +82,8 @@ const solarLoadPage = fs.readFileSync(new URL('../solar-load-calculator.html', i
 const loadSchemas = [...solarLoadPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
 const loadApp = loadSchemas.find(schema => schema['@type'] === 'SoftwareApplication');
 assert.ok(loadApp, 'solar load SoftwareApplication schema exists');
+assert.equal(loadApp.name, 'Solar Load & System Size Calculator Pakistan | Calcora');
 assert.ok(solarLoadPage.includes('<title>Solar Load & System Size Calculator Pakistan | Calcora</title>'));
-assert.match(solarLoadPage, /<title>Solar Load & System Size Calculator Pakistan \\| Calcora<\\/title>/);
 assert.ok(solarLoadPage.includes('name="description" content="Calculate solar load and system size in Pakistan from monthly units or appliances. Estimate daily kWh, solar panels, battery backup and inverter capacity."'));
 assert.match(solarLoadPage, /https:\/\/globalsolaratlas\.info\//);
 assert.match(solarLoadPage, /Pakistan solar irradiation and PV-potential map data/);
