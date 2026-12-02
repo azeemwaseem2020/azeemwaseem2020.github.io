@@ -2,6 +2,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const page = fs.readFileSync(new URL('../solar-panel-calculator.html', import.meta.url), 'utf8');
+
+const solarHub = fs.readFileSync(new URL('../solar-calculator-hub.html', import.meta.url), 'utf8');
+const solarHubTitle = solarHub.match(/<title>(.*?)<\\/title>/)?.[1] || '';
+assert.ok(solarHubTitle.length <= 60, 'solar hub title stays within the search snippet target');
+assert.ok(solarHubTitle.includes('Load, Panels, Battery & Inverter'), 'solar hub title retains the full system-planning topic');
+
 const schemas = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
 
 assert.ok(page.includes('<title>Solar Panel Calculator Pakistan | Panel Count | Calcora</title>'));
