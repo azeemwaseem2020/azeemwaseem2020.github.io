@@ -61,10 +61,10 @@ const ellipse = readFileSync("ellipse-area-calculator.html", "utf8");
 assert.match(ellipse, /a>0&&b>0/, "ellipse: positive semi-axis validation");
 
 const homepage = readFileSync("index.html", "utf8");
-assert.equal((homepage.match(/<h1\\b/gi) || []).length, 1, "homepage: exactly one H1");
-assert.doesNotMatch(homepage, /pagead\\.googlesyndication\\.com|adsbygoogle|ca-pub-\\d+/i, "homepage: no residual advertising loader");
+assert.equal((homepage.match(/<h1/gi) || []).length, 1, "homepage: exactly one H1");
+assert.doesNotMatch(homepage, /pagead|adsbygoogle|ca-pub-/i, "homepage: no residual advertising loader");
 const sharedStyles = readFileSync("styles.css", "utf8");
-assert.match(sharedStyles, /\\.footer-grid a\\{[^}]*min-height:44px/s, "footer links: minimum 44px touch height");
-assert.match(sharedStyles, /\\.socials a\\{width:44px;height:44px;min-width:44px;min-height:44px;/, "social links: 44px touch targets");
+assert.ok(sharedStyles.includes(".footer-grid a{display:flex;align-items:center;min-height:44px;padding:8px 0;margin:2px 0}"), "footer links: minimum 44px touch height");
+assert.ok(sharedStyles.includes(".socials a{width:44px;height:44px;min-width:44px;min-height:44px;"), "social links: 44px touch targets");
 
 console.log("Next-10 calculator quality regression checks: PASS (10 pages)");
