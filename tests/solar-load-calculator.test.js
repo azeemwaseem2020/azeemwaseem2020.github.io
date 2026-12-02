@@ -36,8 +36,8 @@ assert.doesNotMatch(guide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
 assert.match(guide, /Monthly kWh divided by the number of days in that billing period/);
 
 const panelPage = fs.readFileSync(new URL('../solar-panel-calculator.html', import.meta.url), 'utf8');
-assert.match(panelPage, /<title>Solar Panel Calculator Pakistan \\| Panel Count \\| Calcora<\\/title>/);
-assert.match(panelPage, /property="og:title" content="Solar Panel Calculator Pakistan \\| Panel Count \\| Calcora"/);
+assert.ok(panelPage.includes('<title>Solar Panel Calculator Pakistan | Panel Count | Calcora</title>'));
+assert.ok(panelPage.includes('property="og:title" content="Solar Panel Calculator Pakistan | Panel Count | Calcora"'));
 assert.match(panelPage, /og:title[^>]+Pakistan/i);
 assert.match(panelPage, /name="description" content="Estimate solar panel count and daily kWh for a Pakistan home/);
 const panelSchemas = [...panelPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
