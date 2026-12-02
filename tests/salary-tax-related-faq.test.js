@@ -139,8 +139,8 @@ const prioritySitemap = fs.readFileSync(new URL('../sitemap-pakistan-priority.xm
 for (const map of [sitemap, prioritySitemap]) {
   assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/zakat-calculator\.html<\/loc><lastmod>2026-10-27<\/lastmod>/,
     'Both sitemaps must record the 27 October Zakat page revision date');
-  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/loan-emi-calculator\.html<\/loc><lastmod>2026-10-15<\/lastmod>/,
-    'Both sitemaps must record the EMI page revision date');
+  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/loan-emi-calculator\.html<\/loc><lastmod>2026-12-02<\/lastmod>/,
+    'Both sitemaps must record the 2 December EMI page revision date');
 }
 assert.match(emi, /id="extra-principal"/,
   'EMI page must expose an optional extra-principal input');
