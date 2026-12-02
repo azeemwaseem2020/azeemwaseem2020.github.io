@@ -3,6 +3,15 @@ import fs from 'node:fs';
 
 const page = fs.readFileSync(new URL('../solar-panel-calculator.html', import.meta.url), 'utf8');
 const schemas = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
+
+assert.ok(page.includes('<title>Solar Panel Calculator Pakistan | Panel Count | Calcora</title>'));
+assert.ok(page.includes('name="description" content="Estimate solar panel count and daily kWh for a Pakistan home'));
+assert.ok(page.includes('<h1>Solar Panel Calculator Pakistan — Panel Count & Daily Energy Output</h1>'));
+assert.ok(page.includes('name="twitter:title" content="Solar Panel Calculator Pakistan | Panel Count | Calcora"'));
+assert.ok(page.includes('name="twitter:description" content="Estimate solar panel count and daily kWh for a Pakistan home'));
+const app = schemas.find(schema => schema['@type'] === 'SoftwareApplication');
+assert.equal(app?.name, 'Solar Panel Calculator Pakistan | Panel Count | Calcora');
+
 const faq = schemas.find(schema => schema['@type'] === 'FAQPage');
 
 assert.ok(faq, 'solar panel FAQPage schema exists');
