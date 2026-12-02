@@ -110,7 +110,7 @@ assert.ok(inverterSchemas.some(schema => schema['@type'] === 'SoftwareApplicatio
 assert.match(solarHub, /href="solar-inverter-size-calculator\.html"/);
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 assert.match(sitemap, /<loc>https:\/\/azeemwaseem2020\.github\.io\/solar-inverter-size-calculator\.html<\/loc><lastmod>2026-11-19<\/lastmod>/);
-assert.match(sitemap, /solar-load-calculator\.html<\/loc><lastmod>2026-12-01<\/lastmod>/);
+assert.match(sitemap, /solar-load-calculator\\.html<\\/loc><lastmod>2026-12-02<\\/lastmod>/);
 const inverterGuide = fs.readFileSync(new URL('../blog-solar-inverter-size-calculator.html', import.meta.url), 'utf8');
 assert.match(inverterGuide, /property="og:title" content="Solar Inverter Sizing Guide: kW, kVA &amp; Surge \| Calcora"/);
 assert.doesNotMatch(inverterGuide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
@@ -133,7 +133,7 @@ assert.match(solarLoadPage, /The battery estimate uses the separate “Load to b
 assert.match(solarLoadPage, /Optional: copy the estimated simultaneous running load into the separate battery-backup load input/);
 
 // Search Console query coverage: visible solar FAQs and concise Pakistan-first snippet.
-assert.match(solarLoadPage, /name="description" content="Estimate a solar load from monthly electricity units or appliance watts in Pakistan\. Calculate daily kWh, panel count, battery backup and inverter capacity\."/);
+assert.ok(solarLoadPage.includes('name="description" content="Calculate solar load and system size in Pakistan from monthly units or appliances. Estimate daily kWh, solar panels, battery backup and inverter capacity."'));
 assert.match(solarLoadPage, /How do I calculate the load for a solar system\?/);
 assert.match(solarLoadPage, /How do I calculate solar panel load from electricity units\?/);
 assert.match(solarLoadPage, /How do I calculate the load for an inverter\?/);
