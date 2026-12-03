@@ -6,7 +6,7 @@ const title = page.match(/<title>([^<]+)<\/title>/i)?.[1] || "";
 const description = page.match(/<meta name="description" content="([^"]+)"/i)?.[1] || "";
 const h1 = page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() || "";
 
-assert.equal(title, "Solar Calculator Pakistan | Panels, Battery & Inverter");
+assert.equal(title, "Solar Calculator Pakistan | Load, Panels, Battery & Inverter");
 assert.ok(title.length <= 60, "title stays within the practical display target");
 assert.ok(description.length >= 110 && description.length <= 160, "search description is concise and descriptive");
 assert.match(description, /Pakistan solar system/i);
