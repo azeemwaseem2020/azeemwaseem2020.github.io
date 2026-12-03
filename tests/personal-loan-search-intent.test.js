@@ -31,6 +31,11 @@ assert.equal(app.dateModified, "2026-12-01", "schema modification date");
 assert.equal(app.offers?.priceCurrency, "PKR", "Pakistan currency in application offer schema");
 assert.ok(faq?.mainEntity?.some(x => x.name === "Can I use this as a personal loan EMI calculator in Pakistan?"), "FAQ schema matches visible FAQ");
 
+const homepage = readFileSync("index.html", "utf8");
+for (const [label, href] of [["Personal Loan Calculator", "personal-loan-calculator.html"], ["Car Loan EMI Calculator", "car-loan-emi-pakistan.html"], ["Home Loan EMI Calculator", "home-loan-emi-pakistan.html"], ["Bank Loan Calculator", "pakistan-bank-loan-calculator.html"]]) {
+  assert.ok(homepage.includes('<a href="' + href + '">' + label + '</a>'), "Homepage finance cluster links to " + label);
+}
+
 const emi = readFileSync("loan-emi-calculator.html", "utf8");
 const bank = readFileSync("pakistan-bank-loan-calculator.html", "utf8");
 const finance = readFileSync("finance-calculator-hub.html", "utf8");
