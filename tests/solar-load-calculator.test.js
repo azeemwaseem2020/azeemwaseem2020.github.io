@@ -76,8 +76,8 @@ assert.match(panelPage, /href="https:\/\/azeemwaseem2020\.github\.io\/solar-pane
 
 
 const solarHub = fs.readFileSync(new URL('../solar-calculator-hub.html', import.meta.url), 'utf8');
-assert.ok(solarHub.includes('<title>Solar Calculator Hub | Load, Panels, Battery & Inverter</title>'));
-assert.ok(solarHub.includes('property="og:title" content="Solar Calculator Hub | Load, Panels, Battery & Inverter"'));
+assert.ok(solarHub.includes('<title>Solar Calculator Hub Pakistan | Load & System Sizing</title>'));
+assert.ok(solarHub.includes('property="og:title" content="Solar Calculator Hub Pakistan | Load & System Sizing"'));
 const solarLoadPage = fs.readFileSync(new URL('../solar-load-calculator.html', import.meta.url), 'utf8');
 const loadSchemas = [...solarLoadPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
 const loadApp = loadSchemas.find(schema => schema['@type'] === 'SoftwareApplication');
