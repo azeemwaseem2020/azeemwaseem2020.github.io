@@ -19,4 +19,6 @@ assert.ok(title.replace(/&amp;/g, '&').length <= 65, `Title is too long: ${title
 assert.ok(description.length >= 120 && description.length <= 165,
   `Description length outside 120–165: ${description.length}`);
 
-assert.match(html, /property=\"og:description\" content=\"Estimate a Pakistan loan EMI in PKR/);\nassert.match(html, /name=\"twitter:description\" content=\"Estimate a Pakistan loan EMI in PKR/);\nconsole.log('EMI search-intent regression checks passed.');
+assert.match(html, /property=\"og:description\" content=\"Estimate a Pakistan loan EMI in PKR/);
+assert.match(html, /name=\"twitter:description\" content=\"Estimate a Pakistan loan EMI in PKR/);
+console.log('EMI search-intent regression checks passed.');
