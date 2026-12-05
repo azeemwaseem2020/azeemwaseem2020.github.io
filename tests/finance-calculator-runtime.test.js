@@ -112,7 +112,7 @@ function inlineScript(html, marker) {
 // Loan EMI cluster navigation: core calculator, supporting tools and educational guides.
 const emiCore = read('loan-emi-calculator.html');
 // Search Console query coverage: Pakistan monthly-installment intent and matching FAQ schema.
-assert.match(emiCore, /name="description" content="Calculate monthly loan installments in Pakistan. Enter the PKR amount/);
+assert.match(emiCore, /name="description" content="Estimate a Pakistan loan EMI in PKR. Enter the financed amount/);
 assert.match(emiCore, /How is EMI calculated for a loan in Pakistan\?/);
 assert.match(emiCore, /Is a monthly installment the same as EMI\?/);
 assert.match(emiCore, /Can I calculate EMI for a PKR 100,000 loan\?/);
