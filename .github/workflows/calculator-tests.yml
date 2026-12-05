@@ -35,6 +35,7 @@ jobs:
           node tests/finance-calculator-runtime.test.js
           node tests/personal-loan-search-intent.test.js
           node tests/emi-search-intent.test.js
+          node tests/loan-offer-comparison.test.js
           node tests/search-intent-cluster-integrity.test.js
           node tests/sitemap-integrity.test.js
           node tests/solar-load-calculator.test.js
