@@ -99,10 +99,10 @@ assert.match(emi, /total scheduled repayment of approximately PKR 127,482\.27/,
   'EMI worked example must match the reducing-balance formula to two decimal places');
 assert.doesNotMatch(emi, /2026-10-09/,
   'EMI structured-data dates must not retain the prior revision date');
-assert.equal((emi.match(/"dateModified":"2026-12-02"/g) || []).length, 2,
-  'EMI WebApplication and WebPage structured data must share the 2026-12-02 revision date');
-assert.match(emi, /article:modified_time" content="2026-12-02"/,
-  'EMI Open Graph modified time must match the 2026-12-02 page revision');
+assert.equal((emi.match(/"dateModified":"2026-12-05"/g) || []).length, 2,
+  'EMI WebApplication and WebPage structured data must share the 2026-12-05 revision date');
+assert.match(emi, /article:modified_time" content="2026-12-05"/,
+  'EMI Open Graph modified time must match the 2026-12-05 page revision');
 assert.equal(emi.split('<h2>Worked EMI example</h2>').length - 1, 1,
   'EMI worked example should appear once after consolidation');
 assert.doesNotMatch(emi, /id="emi-content-guide"/,
@@ -139,8 +139,8 @@ const prioritySitemap = fs.readFileSync(new URL('../sitemap-pakistan-priority.xm
 for (const map of [sitemap, prioritySitemap]) {
   assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/zakat-calculator\.html<\/loc><lastmod>2026-10-27<\/lastmod>/,
     'Both sitemaps must record the 27 October Zakat page revision date');
-  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/loan-emi-calculator\.html<\/loc><lastmod>2026-12-02<\/lastmod>/,
-    'Both sitemaps must record the 2 December EMI page revision date');
+  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/loan-emi-calculator\.html<\/loc><lastmod>2026-12-05<\/lastmod>/,
+    'Both sitemaps must record the 5 December EMI page revision date');
 }
 assert.match(emi, /id="extra-principal"/,
   'EMI page must expose an optional extra-principal input');

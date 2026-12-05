@@ -82,9 +82,9 @@ const solarLoadPage = fs.readFileSync(new URL('../solar-load-calculator.html', i
 const loadSchemas = [...solarLoadPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
 const loadApp = loadSchemas.find(schema => schema['@type'] === 'SoftwareApplication');
 assert.ok(loadApp, 'solar load SoftwareApplication schema exists');
-assert.equal(loadApp.name, 'Solar Load & System Size Calculator Pakistan | Calcora');
-assert.ok(solarLoadPage.includes('<title>Solar Load & System Size Calculator Pakistan | Calcora</title>'));
-assert.ok(solarLoadPage.includes('name="description" content="Calculate solar load and system size in Pakistan from monthly units or appliances. Estimate daily kWh, solar panels, battery backup and inverter capacity."'));
+assert.equal(loadApp.name, 'Solar Load Calculator Pakistan | System Size, Panels & Battery');
+assert.ok(solarLoadPage.includes('<title>Solar Load Calculator Pakistan | System Size, Panels &amp; Battery</title>'));
+assert.ok(solarLoadPage.includes('name="description" content="Use this solar load calculator in Pakistan to estimate daily kWh from bill units or appliances, then size panels, battery backup and inverter capacity."'));
 assert.match(solarLoadPage, /https:\/\/globalsolaratlas\.info\//);
 assert.match(solarLoadPage, /Pakistan solar irradiation and PV-potential map data/);
 assert.doesNotMatch(solarLoadPage, /preliminary US home planning/);
@@ -110,7 +110,7 @@ assert.ok(inverterSchemas.some(schema => schema['@type'] === 'SoftwareApplicatio
 assert.match(solarHub, /href="solar-inverter-size-calculator\.html"/);
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 assert.match(sitemap, /<loc>https:\/\/azeemwaseem2020\.github\.io\/solar-inverter-size-calculator\.html<\/loc><lastmod>2026-11-19<\/lastmod>/);
-assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-02</lastmod>'));
+assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-05</lastmod>'));
 const inverterGuide = fs.readFileSync(new URL('../blog-solar-inverter-size-calculator.html', import.meta.url), 'utf8');
 assert.match(inverterGuide, /property="og:title" content="Solar Inverter Sizing Guide: kW, kVA &amp; Surge \| Calcora"/);
 assert.doesNotMatch(inverterGuide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
@@ -133,7 +133,7 @@ assert.match(solarLoadPage, /The battery estimate uses the separate “Load to b
 assert.match(solarLoadPage, /Optional: copy the estimated simultaneous running load into the separate battery-backup load input/);
 
 // Search Console query coverage: visible solar FAQs and concise Pakistan-first snippet.
-assert.ok(solarLoadPage.includes('name="description" content="Calculate solar load and system size in Pakistan from monthly units or appliances. Estimate daily kWh, solar panels, battery backup and inverter capacity."'));
+assert.ok(solarLoadPage.includes('name="description" content="Use this solar load calculator in Pakistan to estimate daily kWh from bill units or appliances, then size panels, battery backup and inverter capacity."'));
 assert.match(solarLoadPage, /How do I calculate the load for a solar system\?/);
 assert.match(solarLoadPage, /How do I calculate solar panel load from electricity units\?/);
 assert.match(solarLoadPage, /How do I calculate the load for an inverter\?/);

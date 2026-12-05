@@ -18,7 +18,12 @@
 | Scientific | /scientific-calculator.html | scientific calculator online | online scientific calculator, free scientific calculator, scientific calculator with functions |
 | Science hub | /science-calculator-hub.html | science calculator | physics calculator, science calculation tools |
 | Finance hub | /finance-calculator-hub.html | financial calculators | finance calculator, online financial calculator |
-| EMI | /loan-emi-calculator.html | EMI calculator Pakistan | loan EMI calculator, monthly payment calculator, monthly installment calculator, loan interest calculator |
+| Solar hub | /solar-calculator-hub.html | solar calculator Pakistan | solar system calculator Pakistan, solar panel and battery calculator, solar planning tools |
+| Solar load | /solar-load-calculator.html | solar load calculator Pakistan | solar load calculation, solar load calculator, calculate solar system size from monthly units, appliance load calculator for solar |
+| Solar panels | /solar-panel-calculator.html | solar panel calculator Pakistan | solar panel count calculator, how many solar panels do I need, daily solar generation estimate |
+| Solar battery | /solar-battery-calculator.html | solar battery calculator | solar battery backup calculator, battery capacity calculator, battery backup time calculator |
+| Solar inverter | /solar-inverter-size-calculator.html | solar inverter size calculator | inverter load calculator, inverter watt and VA calculator, starting surge calculator |
+| EMI / personal loan payment | /loan-emi-calculator.html | Pakistan EMI and loan installment calculator | EMI installment calculator, loan installment calculator Pakistan, personal loan calculator Pakistan, monthly payment calculator, loan interest calculator |
 | Salary tax | /pakistan-salary-tax-calculator.html | salary tax calculator Pakistan | income tax calculator Pakistan, monthly salary tax calculator, net salary calculator Pakistan, take home salary calculator Pakistan |
 | Zakat | /zakat-calculator.html | Zakat calculator Pakistan | Zakat calculator online, Zakat wealth calculator, Zakat on cash and gold |
 | PSX hub | /psx-investor-calculator-hub.html | PSX calculators | PSX investment calculator, PSX stock calculator, PSX trading calculator |
@@ -28,6 +33,22 @@
 | TMR | /tmr-feed-calculator.html | TMR feed calculator | TMR calculator for cattle, TMR calculator for buffalo, cattle ration calculator, dairy cow feed calculator, feed cost per cow |
 | Fertilizer hub | /agriculture-fertilizer-hub.html | fertilizer calculators | fertilizer calculator per acre, fertilizer calculator per hectare, NPK fertilizer calculator, fertilizer cost calculator |
 | Fertilizer | /fertilizer-calculator.html | fertilizer calculator Pakistan | Urea fertilizer calculator, DAP fertilizer calculator, MOP fertilizer calculator, fertilizer bags calculator, nutrient supplied calculator, fertilizer cost per nutrient |
+
+## Search Console validation — 2026-12-05
+
+The following is first-party Google Search Console data for 2026-09-02 to 2026-12-02 (Pacific Time), not third-party traffic estimates. Use low-impression query rows as directional signals only; do not infer stable demand or rewrite a page from one or two impressions.
+
+| Page / cluster | Clicks | Impressions | Average position | Decision |
+|---|---:|---:|---:|---|
+| Solar load | 1 | 69 | 53.9 | Improve exact solar-load title targeting and strengthen the Pakistan solar hub pathway; no duplicate solar page |
+| Fertilizer calculator | 2 | 121 | 9.7 | Protect the current per-acre page and improve discovery of the separate agriculture hub; avoid rewriting a page already near page one |
+| EMI | 1 | 119 | 42.6 | Keep the exact EMI Pakistan head term prominent; use the existing URL for installment and personal-loan variants |
+| PSX profit | 5 | 47 | 4.8 | Leave the winning calculator title and core copy unchanged |
+| Homepage | 6 | 32 | 51.4 | Preserve its current title and high observed CTR; strengthen topical paths instead |
+
+Recent complete 28-day page data (2026-11-05 to 2026-12-02) returned 137 impressions and zero clicks across the ten reported pages. This confirms a current click gap but does not establish one cause. The query/page sample contained no clear multi-URL split for the main solar, fertilizer, EMI or PSX task queries. URL Inspection still reports legacy nested URLs as indexed with September crawl dates even though the repository now serves noindex stubs with canonicals to the root URLs; Google needs to recrawl those stubs.
+
+Live OpenSEO SERP retrieval was unavailable because the connected research account returned INSUFFICIENT_CREDITS. The competitor examples reviewed separately are directional page-format comparisons, not verified rank positions for Calcora.
 
 ## Math expansion map
 
