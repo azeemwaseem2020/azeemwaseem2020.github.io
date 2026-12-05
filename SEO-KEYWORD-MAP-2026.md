@@ -18,7 +18,7 @@
 | Scientific | /scientific-calculator.html | scientific calculator online | online scientific calculator, free scientific calculator, scientific calculator with functions |
 | Science hub | /science-calculator-hub.html | science calculator | physics calculator, science calculation tools |
 | Finance hub | /finance-calculator-hub.html | financial calculators | finance calculator, online financial calculator |
-| EMI | /loan-emi-calculator.html | EMI calculator Pakistan | loan EMI calculator, monthly payment calculator, monthly installment calculator, loan interest calculator |
+| EMI / personal loan payment | /loan-emi-calculator.html | Pakistan EMI and loan installment calculator | EMI installment calculator, loan installment calculator Pakistan, personal loan calculator Pakistan, monthly payment calculator, loan interest calculator |
 | Salary tax | /pakistan-salary-tax-calculator.html | salary tax calculator Pakistan | income tax calculator Pakistan, monthly salary tax calculator, net salary calculator Pakistan, take home salary calculator Pakistan |
 | Zakat | /zakat-calculator.html | Zakat calculator Pakistan | Zakat calculator online, Zakat wealth calculator, Zakat on cash and gold |
 | PSX hub | /psx-investor-calculator-hub.html | PSX calculators | PSX investment calculator, PSX stock calculator, PSX trading calculator |
