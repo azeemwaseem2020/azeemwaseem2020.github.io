@@ -38,7 +38,7 @@ for (const path of ['solar-load-calculator.html', 'solar-panel-calculator.html',
 
 // P2: retain the specific fertilizer calculator and make hub social copy consistent.
 const fertilizer = read('fertilizer-calculator.html');
-assert.ok(fertilizer.includes('<title>Fertilizer Calculator Pakistan | Per Acre, Urea, DAP &amp; NPK</title>'));
+assert.ok(fertilizer.includes('<title>Fertilizer Calculator Pakistan | Per Acre, Urea, DAP & NPK</title>'));
 assert.equal(canonical(fertilizer), 'https://azeemwaseem2020.github.io/fertilizer-calculator.html');
 const fertilizerHub = read('agriculture-fertilizer-hub.html');
 assert.equal(canonical(fertilizerHub), 'https://azeemwaseem2020.github.io/agriculture-fertilizer-hub.html');
