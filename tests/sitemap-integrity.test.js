@@ -32,9 +32,9 @@ for (const name of maps) {
 
 const main = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 const priority = fs.readFileSync(new URL('../sitemap-pakistan-priority.xml', import.meta.url), 'utf8');
-const homepage = '<loc>' + base + '</loc><lastmod>2026-12-05</lastmod>';
+const homepage = '<loc>' + base + '</loc><lastmod>2026-12-27</lastmod>';
 const fertilizerHub = '<loc>' + base + 'agriculture-fertilizer-hub.html</loc><lastmod>2026-12-05</lastmod>';
-assert.ok(main.includes(homepage), 'homepage lastmod must reflect the 2026-12-05 homepage update');
+assert.ok(main.includes(homepage), 'homepage lastmod must reflect the 2026-12-27 homepage update');
 assert.ok(main.includes(fertilizerHub), 'main sitemap must reflect the updated fertilizer hub');
 assert.ok(priority.includes(fertilizerHub), 'Pakistan priority sitemap must reflect the updated fertilizer hub');
 
