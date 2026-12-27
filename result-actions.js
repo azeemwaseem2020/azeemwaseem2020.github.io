@@ -2,7 +2,7 @@
   if(window.__calcoraResultActionsLoaded)return;
   window.__calcoraResultActionsLoaded=true;
   const style=document.createElement('style');
-  style.textContent='.calcora-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:10px 0;border:0;background:transparent}.calcora-result-actions button{border:1px solid #cfdbe6;background:#f7fafc;color:#233149;border-radius:9px;padding:9px 13px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer;min-height:40px}.calcora-result-actions .calcora-copy{background:#087f70;border-color:#087f70;color:#fff}.calcora-result-actions button:focus-visible{outline:3px solid #ffb84d;outline-offset:3px}@media print{.calcora-result-actions,.site-header,.topbar,.tool-tabs,.footer-main,footer,.skip-link{display:none!important}body{background:#fff!important;color:#000!important}.result-box,#result,#out,#divout,#avgout,#bonusout,#rightout,#loadOut,#output,#answer{box-shadow:none!important;break-inside:avoid}}';
+  style.textContent='.calcora-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:10px 0;border:0;background:transparent}.calcora-result-actions button{border:1px solid #cfdbe6;background:#f7fafc;color:#233149;border-radius:9px;padding:9px 13px;font:inherit;font-size:.9rem;font-weight:750;cursor:pointer;min-height:40px}.calcora-result-actions .calcora-copy{background:#087f70;border-color:#087f70;color:#fff}.calcora-result-actions .calcora-whatsapp{background:#eaf8f0;border-color:#9bd4b2;color:#126b3a}.calcora-result-actions button:focus-visible{outline:3px solid #ffb84d;outline-offset:3px}@media print{.calcora-result-actions,.site-header,.topbar,.tool-tabs,.footer-main,footer,.skip-link{display:none!important}body{background:#fff!important;color:#000!important}.result-box,#result,#out,#divout,#avgout,#bonusout,#rightout,#loadOut,#output,#answer{box-shadow:none!important;break-inside:avoid}}';
   document.head.appendChild(style);
   const selectors='.result-box,.calculator-result,#result,#out,#o,#divout,#avgout,#bonusout,#rightout,#loadOut,[id$=\"Out\"],#output,#answer,#result-content,#salary-tax-result-content,#home-emi-result,#extra-payoff-result,#reverse-tax-result,#aff-result';
   function plainResult(el){
@@ -19,7 +19,7 @@
     actions.className='calcora-result-actions';
     actions.setAttribute('role','group');
     actions.setAttribute('aria-label','Calculator result actions');
-    actions.innerHTML='<button class="calcora-copy" type="button">Copy Result</button><button class="calcora-print" type="button">Download PDF / Print</button>';
+    actions.innerHTML='<button class="calcora-copy" type="button">Copy Result</button><button class="calcora-whatsapp" type="button">Share on WhatsApp</button><button class="calcora-print" type="button">Download PDF / Print</button>';
     el.appendChild(actions);
     el.dataset.calcoraActions='1';
     const copy=actions.querySelector('.calcora-copy');
@@ -37,6 +37,7 @@
         copy.textContent='Select result to copy';setTimeout(()=>{copy.textContent='Copy Result'},2200);
       }
     });
+    actions.querySelector('.calcora-whatsapp').addEventListener('click',()=>{const url='https://wa.me/?text='+encodeURIComponent(plainResult(el));window.open(url,'_blank','noopener,noreferrer');});
     actions.querySelector('.calcora-print').addEventListener('click',()=>window.print());
   }
   function scan(){
