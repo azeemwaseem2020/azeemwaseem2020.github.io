@@ -43,6 +43,6 @@ assert.match(slabs, /"dateModified":"2026-12-27"/,
   'Tax slab reference should expose its verified update date in structured data');
 assert.match(slabs, /article:modified_time" content="2026-12-27"/,
   'Tax slab reference should expose its modified time for sharing metadata');
-assert.match(slabs, /Last reviewed:<\/strong> 9 October 2026/i,
+assert.match(slabs, /Last checked:<\/strong> 27 December 2026/i,
   'Tax slab reference should show a visible review date');
 console.log('Salary tax calculation and freshness regression tests passed.');
