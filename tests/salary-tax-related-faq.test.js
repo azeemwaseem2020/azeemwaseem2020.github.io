@@ -35,7 +35,7 @@ assert.match(html, /FBR Finance Act 2026 publication/,
   'Must link the enacted Finance Act as a primary source');
 assert.match(html, /A Finance Bill is useful background but is not[\s\S]{0,100}substitute for the enacted law/,
   'Must distinguish a Finance Bill from enacted legislation');
-assert.match(html, /Official source set reviewed October 15, 2026\./,
+assert.match(html, /Official source set reviewed December 27, 2026\./,
   'Must display the current official-source review date');
 assert.match(html, /"dateModified":"2026-12-27"/,
   'Structured data dateModified must match the latest page revision');
@@ -81,9 +81,9 @@ assert.match(zakat, /validMoneyInput/,
   'Zakat calculator must reject blank, negative and non-numeric money inputs instead of silently converting them to zero');
 assert.match(zakat, /Enter a positive Nisab threshold/,
   'Zakat calculation must require a positive user-confirmed Nisab');
-assert.match(zakat, /"dateModified":"2026-12-27"/,
+assert.match(zakat, /"dateModified":"2026-10-27"/,
   'Zakat structured-data revision date must match the current page revision');
-assert.match(zakat, /article:modified_time" content="2026-12-27"/,
+assert.match(zakat, /article:modified_time" content="2026-10-27"/,
   'Zakat Open Graph modified time must match the current page revision');
 
 const emi = fs.readFileSync(new URL('../loan-emi-calculator.html', import.meta.url), 'utf8');
@@ -139,7 +139,7 @@ const prioritySitemap = fs.readFileSync(new URL('../sitemap-pakistan-priority.xm
 for (const map of [sitemap, prioritySitemap]) {
   assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/zakat-calculator\.html<\/loc><lastmod>2026-10-27<\/lastmod>/,
     'Both sitemaps must record the 27 October Zakat page revision date');
-  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/loan-emi-calculator\.html<\/loc><lastmod>2026-12-05<\/lastmod>/,
+  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/loan-emi-calculator\.html<\/loc><lastmod>2026-12-27<\/lastmod>/,
     'Both sitemaps must record the 5 December EMI page revision date');
 }
 assert.match(emi, /id="extra-principal"/,
