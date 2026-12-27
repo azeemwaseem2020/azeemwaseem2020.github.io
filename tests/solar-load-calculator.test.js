@@ -110,7 +110,7 @@ assert.ok(inverterSchemas.some(schema => schema['@type'] === 'SoftwareApplicatio
 assert.match(solarHub, /href="solar-inverter-size-calculator\.html"/);
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 assert.match(sitemap, /<loc>https:\/\/azeemwaseem2020\.github\.io\/solar-inverter-size-calculator\.html<\/loc><lastmod>2026-11-19<\/lastmod>/);
-assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-05</lastmod>'));
+assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-27</lastmod>'));
 const inverterGuide = fs.readFileSync(new URL('../blog-solar-inverter-size-calculator.html', import.meta.url), 'utf8');
 assert.match(inverterGuide, /property="og:title" content="Solar Inverter Sizing Guide: kW, kVA &amp; Surge \| Calcora"/);
 assert.doesNotMatch(inverterGuide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
@@ -161,10 +161,13 @@ assert.match(solarLoadPage, /id="pakistan-units-reference"/);
 assert.match(solarLoadPage, /Pakistan solar system estimate by monthly electricity units/);
 assert.match(solarLoadPage, /450 units ÷ 30 = 15 kWh\/day/);
 assert.match(solarLoadPage, /How many solar panels do I need for 450 monthly electricity units in Pakistan\?/);
-assert.match(solarLoadPage, /Last updated: 1 December 2026/);
-assert.match(solarLoadPage, /article:modified_time" content="2026-12-01"/);
+assert.match(solarLoadPage, /Last updated: 27 December 2026/);
+assert.match(solarLoadPage, /article:modified_time" content="2026-12-27"/);
 assert.ok(loadSchemas.find(schema => schema['@type'] === 'FAQPage').mainEntity.some(item => item.name === 'How many solar panels do I need for 450 monthly electricity units in Pakistan?'));
 
+assert.ok(solarLoadPage.indexOf('<p class="quick-answer">') < solarLoadPage.indexOf('<section class="calculator-card">'), 'Solar quick answer should appear before the calculator');
+assert.ok(solarLoadPage.indexOf('<section class="calculator-card">') < solarLoadPage.indexOf('<section class="page-trust"'), 'Solar calculator should appear before trust details');
+assert.match(solarLoadPage, /آسان اردو/);
 console.log('Solar load calculator inverter headroom checks passed.');
 
 
