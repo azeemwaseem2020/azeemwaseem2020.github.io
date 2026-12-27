@@ -37,9 +37,9 @@ assert.match(html, /A Finance Bill is useful background but is not[\s\S]{0,100}s
   'Must distinguish a Finance Bill from enacted legislation');
 assert.match(html, /Official source set reviewed October 15, 2026\./,
   'Must display the current official-source review date');
-assert.match(html, /"dateModified":"2026-10-27"/,
+assert.match(html, /"dateModified":"2026-12-27"/,
   'Structured data dateModified must match the latest page revision');
-assert.match(html, /article:modified_time" content="2026-10-27"/,
+assert.match(html, /article:modified_time" content="2026-12-27"/,
   'Open Graph modified time must match the latest page revision');
 
 const zakat = fs.readFileSync(new URL('../zakat-calculator.html', import.meta.url), 'utf8');
@@ -81,9 +81,9 @@ assert.match(zakat, /validMoneyInput/,
   'Zakat calculator must reject blank, negative and non-numeric money inputs instead of silently converting them to zero');
 assert.match(zakat, /Enter a positive Nisab threshold/,
   'Zakat calculation must require a positive user-confirmed Nisab');
-assert.match(zakat, /"dateModified":"2026-10-27"/,
+assert.match(zakat, /"dateModified":"2026-12-27"/,
   'Zakat structured-data revision date must match the current page revision');
-assert.match(zakat, /article:modified_time" content="2026-10-27"/,
+assert.match(zakat, /article:modified_time" content="2026-12-27"/,
   'Zakat Open Graph modified time must match the current page revision');
 
 const emi = fs.readFileSync(new URL('../loan-emi-calculator.html', import.meta.url), 'utf8');
@@ -99,10 +99,10 @@ assert.match(emi, /total scheduled repayment of approximately PKR 127,482\.27/,
   'EMI worked example must match the reducing-balance formula to two decimal places');
 assert.doesNotMatch(emi, /2026-10-09/,
   'EMI structured-data dates must not retain the prior revision date');
-assert.equal((emi.match(/"dateModified":"2026-12-05"/g) || []).length, 2,
-  'EMI WebApplication and WebPage structured data must share the 2026-12-05 revision date');
-assert.match(emi, /article:modified_time" content="2026-12-05"/,
-  'EMI Open Graph modified time must match the 2026-12-05 page revision');
+assert.equal((emi.match(/"dateModified":"2026-12-27"/g) || []).length, 2,
+  'EMI WebApplication and WebPage structured data must share the 2026-12-27 revision date');
+assert.match(emi, /article:modified_time" content="2026-12-27"/,
+  'EMI Open Graph modified time must match the 2026-12-27 page revision');
 assert.equal(emi.split('<h2>Worked EMI example</h2>').length - 1, 1,
   'EMI worked example should appear once after consolidation');
 assert.doesNotMatch(emi, /id="emi-content-guide"/,
