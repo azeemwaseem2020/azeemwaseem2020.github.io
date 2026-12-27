@@ -39,9 +39,9 @@ assert.match(html, /does not verify whether salary income exceeds 75%/i,
   'Calculator must disclose the salaried-person eligibility limitation');
 
 const slabs = fs.readFileSync(new URL('../pakistan-income-tax-slabs-2026-27.html', import.meta.url), 'utf8');
-assert.match(slabs, /"dateModified":"2026-10-09"/,
+assert.match(slabs, /"dateModified":"2026-12-27"/,
   'Tax slab reference should expose its verified update date in structured data');
-assert.match(slabs, /article:modified_time" content="2026-10-09"/,
+assert.match(slabs, /article:modified_time" content="2026-12-27"/,
   'Tax slab reference should expose its modified time for sharing metadata');
 assert.match(slabs, /Last reviewed:<\/strong> 9 October 2026/i,
   'Tax slab reference should show a visible review date');
