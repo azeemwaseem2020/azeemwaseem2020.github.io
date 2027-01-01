@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const html = fs.readFileSync('loan-payoff-calculator.html', 'utf8');
-assert.match(html, /<title>Loan Payoff Calculator \| Extra Payments &amp; Interest Saved \| Calcora<\/title>/);
+assert.match(html, /<title>Loan Payoff Calculator \| Extra Payments & Interest Saved \| Calcora<\/title>/);
 assert.match(html, /<meta name="author" content="Abdul Qadir">/);
 assert.match(html, /<meta name="robots" content="index,follow/);
 assert.match(html, /id="payoff-extra"/);
@@ -24,7 +24,7 @@ const elements = {
   'payoff-result': { innerHTML: '' }
 };
 const document = { getElementById(id) { return elements[id]; } };
-class FakeEvent { constructor(type) { this.type = type; } }
+class FakeEvent { constructor(type) { this.type = type; } preventDefault() {} }
 vm.runInNewContext(inlineScripts[0][1], { document, Event: FakeEvent, Intl, Number, Math });
 assert.match(elements['payoff-result'].innerHTML, /47 months/);
 assert.match(elements['payoff-result'].innerHTML, /38 months/);
