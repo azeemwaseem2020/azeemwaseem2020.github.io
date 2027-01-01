@@ -10,6 +10,8 @@ assert.match(html, /id="payoff-extra"/);
 assert.match(html, /id="payoff-result"/);
 assert.doesNotMatch(html, /Search intent and related calculations|Related search terms|Calcora Editorial Team/);
 assert.match(html, /"dateModified":"2027-01-01"/);
+const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/loan-payoff-calculator.html</loc><lastmod>2027-01-01</lastmod>'));
 assert.match(html, /<link rel="canonical" href="https:\/\/azeemwaseem2020\.github\.io\/loan-payoff-calculator\.html">/);
 
 const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
