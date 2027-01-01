@@ -7,7 +7,7 @@ const meta = (html, key, attr = 'name') => {
   return html.match(pattern)?.[1] ?? '';
 };
 const canonical = html => html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] ?? '';
-const jsonLd = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
+const jsonLd = html => [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)]
   .map(match => JSON.parse(match[1]));
 
 // P1: the exact GSC query "solar load calculator" gets a clear page-level owner.
@@ -97,7 +97,8 @@ for (const mapName of ['sitemap.xml', 'sitemap-pakistan-priority.xml']) {
   assert.ok(!map.includes('/calcora-tool.github.io/'), mapName + ' must exclude legacy nested URLs');
 }
 assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-calculator-hub.html</loc><lastmod>2026-12-05</lastmod>'));
-assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-05</lastmod>'));
+// The solar-load page was updated on 2026-12-27; keep this regression aligned with its sitemap date.
+assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-27</lastmod>'));
 
 const keywordMap = read('SEO-KEYWORD-MAP-2026.md');
 for (const phrase of [
