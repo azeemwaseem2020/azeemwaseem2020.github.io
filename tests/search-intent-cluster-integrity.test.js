@@ -7,7 +7,7 @@ const meta = (html, key, attr = 'name') => {
   return html.match(pattern)?.[1] ?? '';
 };
 const canonical = html => html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] ?? '';
-const jsonLd = html => [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)]
+const jsonLd = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
   .map(match => JSON.parse(match[1]));
 
 // P1: the exact GSC query "solar load calculator" gets a clear page-level owner.
