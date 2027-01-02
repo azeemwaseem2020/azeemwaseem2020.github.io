@@ -86,8 +86,8 @@ assert.match(hub, /id="crop-specific-fertilizer-planning"/, 'hub must expose the
 for (const [filename] of cropGuides) assert.ok(hub.includes('href="' + filename + '"'), 'hub must link to ' + filename);
 
 const primary = fs.readFileSync(new URL('fertilizer-calculator.html', root), 'utf8');
-assert.ok(primary.includes('<title>Fertilizer Calculator Pakistan | Urea, DAP & NPK per Acre</title>'), 'main fertilizer title should match per-acre and product calculation intent');
-assert.ok(primary.includes('<meta name="description" content="Calculate fertilizer per acre or hectare in Pakistan. Convert a documented NPK target into Urea, DAP and MOP product kg, 50 kg bags and estimated cost.">'), 'main fertilizer snippet should state the nutrient, area and product conversion task');
+assert.ok(primary.includes('<title>Fertilizer Calculator per Acre Pakistan | Urea, DAP & NPK</title>'), 'main fertilizer title should match per-acre and product calculation intent');
+assert.ok(primary.includes('<meta name="description" content="Calculate fertilizer per acre in Pakistan from a verified NPK target. Convert Urea, DAP and MOP into product kg, 50 kg bags and estimated cost.">'), 'main fertilizer snippet should state the nutrient, area and product conversion task');
 assert.doesNotMatch(primary, /<h2>Transparency &amp; methodology<\/h2>/i, 'remove generic duplicate transparency section');
 assert.doesNotMatch(primary, /<h2>Accuracy and safety note<\/h2>/i, 'avoid repeating the same application caveat');
 assert.match(primary, /id="fertilizer-calculation-transparency"/, 'retain the specific fertilizer input and soil-context explanation');
