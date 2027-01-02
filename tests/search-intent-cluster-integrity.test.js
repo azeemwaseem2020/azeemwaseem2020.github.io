@@ -13,11 +13,11 @@ const jsonLd = html => [...html.matchAll(/<script type="application\/ld\+json">(
 // P1: the exact GSC query "solar load calculator" gets a clear page-level owner.
 const solarLoad = read('solar-load-calculator.html');
 assert.equal(canonical(solarLoad), 'https://azeemwaseem2020.github.io/solar-load-calculator.html');
-assert.ok(solarLoad.includes('<title>Solar Load Calculator Pakistan | Panels &amp; Battery</title>'));
+assert.ok(solarLoad.includes('<title>Solar Panel Calculator Pakistan | Load &amp; Battery</title>'));
 assert.ok(solarLoad.includes('<h1>Solar Load Calculator Pakistan'));
-assert.ok(solarLoad.includes('Use this solar load calculator in Pakistan'));
+assert.ok(solarLoad.includes('Use this solar panel calculator in Pakistan'));
 const solarApp = jsonLd(solarLoad).find(item => item['@type'] === 'SoftwareApplication');
-assert.equal(solarApp?.name, 'Solar Load Calculator Pakistan | Panels & Battery');
+assert.equal(solarApp?.name, 'Solar Panel Calculator Pakistan | Load & Battery');
 
 // P1/P5: broad Pakistan solar intent belongs to the hub; US guidance is clearly separated.
 const solarHub = read('solar-calculator-hub.html');
