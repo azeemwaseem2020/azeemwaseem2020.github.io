@@ -133,7 +133,7 @@ assert.match(solarLoadPage, /The battery estimate uses the separate “Load to b
 assert.match(solarLoadPage, /Optional: copy the estimated simultaneous running load into the separate battery-backup load input/);
 
 // Search Console query coverage: visible solar FAQs and concise Pakistan-first snippet.
-assert.ok(solarLoadPage.includes('name="description" content="Use this solar load calculator in Pakistan to estimate daily kWh from bill units or appliances, then size panels, battery backup and inverter capacity."'));
+assert.ok(solarLoadPage.includes('name="description" content="Estimate solar load in Pakistan from electricity units or appliances. Calculate daily kWh, solar panel capacity, battery backup and inverter size."'));
 assert.match(solarLoadPage, /How do I calculate the load for a solar system\?/);
 assert.match(solarLoadPage, /How do I calculate solar panel load from electricity units\?/);
 assert.match(solarLoadPage, /How do I calculate the load for an inverter\?/);
