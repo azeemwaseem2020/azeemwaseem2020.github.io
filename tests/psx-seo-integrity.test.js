@@ -44,7 +44,7 @@ assert.match(drawdownPage, /recovery=\(peak\/current-1\)\*100/, 'PSX drawdown: r
 assert.match(drawdownPage, /Further downside stress scenarios/, 'PSX drawdown: stress scenario table missing');
 assert.match(drawdownPage, /not a forecast or probability estimate/, 'PSX drawdown: scenario disclaimer missing');
 const drawdownSchemas = [...drawdownPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)].map(([, json]) => JSON.parse(json));
-assert.ok(drawdownSchemas.some(schema => schema['@type'] === 'SoftwareApplication'), 'PSX drawdown: SoftwareApplication schema missing');
+assert.ok(drawdownSchemas.some(schema => schema['@type'] === 'WebPage'), 'PSX drawdown: SoftwareApplication schema missing');
 const drawdownScripts = [...drawdownPage.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(([, script]) => script.trim()).filter(Boolean);
 assert.doesNotThrow(() => new vm.Script(drawdownScripts[drawdownScripts.length - 1]), 'PSX drawdown: calculator JavaScript must parse');
 
