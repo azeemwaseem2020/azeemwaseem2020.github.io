@@ -167,7 +167,7 @@ assert.match(emi, /https:\/\/www\.meezanbank\.com\/car-ijarah\//,
 assert.match(html, /<title>Salary Tax Calculator Pakistan 2026–27 \| Calcora<\/title>/,
   'Salary tax title should lead with the exact Pakistan calculator search intent');
 assert.match(html, /<h1>Salary Tax Calculator Pakistan 2026–27<\/h1>/,
-  'Salary tax H1 should align with the page's primary query');
+  "Salary tax H1 should align with the page primary query");
 assert.match(zakat, /<title>Zakat Calculator Pakistan \| Nisab &amp; 2\.5% \| Calcora<\/title>/,
   'Zakat title should align with Pakistan, Nisab and the 2.5% task');
 
