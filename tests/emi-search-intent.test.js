@@ -6,7 +6,7 @@ const title = html.match(/<title>(.*?)<\/title>/i)?.[1] ?? '';
 const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? '';
 
 assert.equal(title, 'Loan EMI Calculator Pakistan | Monthly Installment &amp; Markup');
-assert.match(description, /loan EMI in Pakistan in PKR/i);
+assert.match(description, /Pakistan loan EMI in PKR/i);
 assert.match(html, /<h1>EMI Calculator Pakistan — Monthly Installment &amp; Interest<\/h1>/i);
 assert.match(html, /loan repayment calculator/i);
 assert.match(html, /PKR 50,000 loan/i);
@@ -19,7 +19,7 @@ assert.ok(title.replace(/&amp;/g, '&').length <= 65, `Title is too long: ${title
 assert.ok(description.length >= 120 && description.length <= 165,
   `Description length outside 120–165: ${description.length}`);
 
-assert.match(html, /property=\"og:description\" content=\"Calculate your loan EMI in Pakistan in PKR/);
+assert.match(html, /property=\"og:description\" content=\"Calculate a Pakistan loan EMI in PKR/);
 assert.match(html, /name=\"twitter:description\" content=\"Calculate your loan EMI in Pakistan in PKR/);
 assert.ok(html.indexOf('<p class="quick-answer">') < html.indexOf('<section class="calculator-card">'), 'EMI quick answer should appear before the calculator');
 assert.ok(html.indexOf('<section class="calculator-card">') < html.indexOf('<section class="page-trust"'), 'EMI calculator should appear before trust details');
