@@ -42,6 +42,7 @@ jobs:
           node tests/solar-load-calculator.test.js
           node tests/solar-battery-calculator.test.js
           node tests/solar-panel-calculator.test.js
+          node tests/semrush-structured-data.test.js
           node tests/concrete-calculator.test.js
           node tests/concrete-volume-calculator.test.js
           node tests/gravel-calculator.test.js
