@@ -1,0 +1,31 @@
+# Calcora
+
+> Calcora provides free online calculators with transparent formulas, practical examples and clearly stated assumptions. The site includes Pakistan-focused finance, PSX, solar and agriculture tools, alongside general mathematics and everyday calculators.
+
+## Primary calculator pages
+
+- [All calculators](https://azeemwaseem2020.github.io/calculators.html): Browse the calculator library by topic.
+- [Pakistan Salary Tax Calculator 2026–27](https://azeemwaseem2020.github.io/pakistan-salary-tax-calculator.html): Estimate annual salary income tax for Tax Year 2027 from monthly or annual taxable salary.
+- [Zakat Calculator Pakistan](https://azeemwaseem2020.github.io/zakat-calculator.html): Estimate 2.5% on entered eligible assets and liabilities against an editable Nisab.
+- [Loan EMI Calculator](https://azeemwaseem2020.github.io/loan-emi-calculator.html): Estimate loan instalments and repayment totals.
+- [PSX Calculator](https://azeemwaseem2020.github.io/psx-calculator.html): Explore Pakistan Stock Exchange investment calculations.
+- [Solar Load Calculator Pakistan](https://azeemwaseem2020.github.io/solar-load-calculator.html): Estimate daily energy use, PV panel count, battery backup and inverter planning values.
+- [Fertilizer Calculator](https://azeemwaseem2020.github.io/fertilizer-calculator.html): Calculate fertilizer quantities using the inputs and units provided by the user.
+- [TMR Feed Calculator](https://azeemwaseem2020.github.io/tmr-feed-calculator.html): Work with feed-ration and nutrient calculations.
+
+## Guides and methodology
+
+- [Calculation methodology](https://azeemwaseem2020.github.io/calculator-methodology.html): General explanation of formulas, assumptions and limitations.
+- [Pakistan salary tax guide](https://azeemwaseem2020.github.io/blog-pakistan-salary-tax-guide.html): Educational context for Pakistan salary tax calculations.
+- [Zakat calculation guide](https://azeemwaseem2020.github.io/blog-zakat-calculator-guide.html): Explains the calculation approach and its limitations.
+- [Solar sizing guide](https://azeemwaseem2020.github.io/blog-solar-sizing-from-load-to-battery.html): Explains the distinction between energy, running load, inverter and battery sizing.
+
+## Site information
+
+- Main site: https://azeemwaseem2020.github.io/
+- Maintainer and author information: https://azeemwaseem2020.github.io/abdul-qadir.html
+- Contact: https://azeemwaseem2020.github.io/contact.html
+
+## Accuracy and use
+
+Calculator results are estimates based on the inputs and assumptions shown on each page. They are not substitutes for official tax assessments, religious rulings, investment advice, engineering designs or other professional determinations. For time-sensitive or regulated topics, consult the relevant official source and qualified professional. Do not infer live prices, official rates or current market data unless a page explicitly identifies and verifies its source.
