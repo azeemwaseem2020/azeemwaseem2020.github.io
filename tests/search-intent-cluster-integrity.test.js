@@ -15,7 +15,7 @@ const solarLoad = read('solar-load-calculator.html');
 assert.equal(canonical(solarLoad), 'https://azeemwaseem2020.github.io/solar-load-calculator.html');
 assert.ok(solarLoad.includes('<title>Solar Panel Calculator Pakistan | Load &amp; Battery</title>'));
 assert.ok(solarLoad.includes('<h1>Solar Load Calculator Pakistan'));
-assert.ok(solarLoad.includes('Use this solar load calculator in Pakistan'));
+assert.ok(solarLoad.includes('Use this solar panel calculator in Pakistan'));
 const solarApp = jsonLd(solarLoad).find(item => item['@type'] === 'SoftwareApplication');
 assert.equal(solarApp?.name, 'Solar Load Calculator Pakistan | Panels & Battery');
 
