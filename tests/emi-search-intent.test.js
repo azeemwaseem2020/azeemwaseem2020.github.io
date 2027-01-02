@@ -5,7 +5,7 @@ const html = fs.readFileSync(new URL('../loan-emi-calculator.html', import.meta.
 const title = html.match(/<title>(.*?)<\/title>/i)?.[1] ?? '';
 const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? '';
 
-assert.equal(title, 'EMI Calculator Pakistan | Loan Installment &amp; Markup');
+assert.equal(title, 'Loan EMI Calculator Pakistan | Monthly Installment &amp; Markup');
 assert.match(description, /loan EMI in Pakistan in PKR/i);
 assert.match(html, /<h1>EMI Calculator Pakistan — Monthly Installment &amp; Interest<\/h1>/i);
 assert.match(html, /loan repayment calculator/i);
