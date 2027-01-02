@@ -161,8 +161,8 @@ assert.match(solarLoadPage, /id="pakistan-units-reference"/);
 assert.match(solarLoadPage, /Pakistan solar system estimate by monthly electricity units/);
 assert.match(solarLoadPage, /450 units ÷ 30 = 15 kWh\/day/);
 assert.match(solarLoadPage, /How many solar panels do I need for 450 monthly electricity units in Pakistan\?/);
-assert.match(solarLoadPage, /Last updated: 27 December 2026/);
-assert.match(solarLoadPage, /article:modified_time" content="2026-12-27"/);
+assert.match(solarLoadPage, /Last updated: 2 January 2027/);
+assert.match(solarLoadPage, /article:modified_time" content="2027-01-02"/);
 assert.ok(loadSchemas.find(schema => schema['@type'] === 'FAQPage').mainEntity.some(item => item.name === 'How many solar panels do I need for 450 monthly electricity units in Pakistan?'));
 
 assert.ok(solarLoadPage.indexOf('<p class="quick-answer">') < solarLoadPage.indexOf('<section class="calculator-card">'), 'Solar quick answer should appear before the calculator');
