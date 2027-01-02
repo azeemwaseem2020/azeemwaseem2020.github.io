@@ -125,7 +125,8 @@ assert.match(primary, /items\.filter\(x=>x\.r>0\)\.every\(x=>x\.price!==null\)\?
 assert.match(primary, /x\.price!==null\?x\.wholeBags\*x\.price:0/, 'an explicitly entered zero price is valid and must not be treated as missing');
 assert.match(primary, /x\.price!==null\?money\(x\.cost\):'Enter price'/, 'each unpriced product must be clearly identified in the results');
 assert.match(primary, /items\.filter\(x=>x\.r>0\)\.every\(x=>x\.price!==null\)\?money\(cost\):'Incomplete—enter all prices'/, 'copied result summary must not report a partial cost as a total');
-assert.equal((primary.match(/"featureList"\s*:/g) || []).length, 1, 'SoftwareApplication schema must not repeat the featureList key');
+assert.match(primary, /"@type":"WebPage"/, 'Fertilizer calculator should use WebPage schema rather than unsupported application-review markup');
+assert.doesNotMatch(primary, /"@type":"SoftwareApplication"/, 'Fertilizer calculator must not publish unsupported SoftwareApplication markup');
 const metadataUpdateDate = primary.match(/article:modified_time" content="([^"]+)"/)?.[1];
 const visibleDateParts = visibleUpdateDate.match(/^([A-Za-z]+) (\d+), (\d{4})$/);
 const monthNumber = {January:'01',February:'02',March:'03',April:'04',May:'05',June:'06',July:'07',August:'08',September:'09',October:'10',November:'11',December:'12'}[visibleDateParts?.[1]];
@@ -259,7 +260,8 @@ assert.ok(mainFertilizer.includes('id="buildSplitSchedule"'), 'split schedule mu
 assert.ok(mainFertilizer.includes('id="exportSplitSchedule"'), 'split schedule must support CSV export');
 assert.ok(mainFertilizer.includes('must total 100%'), 'split schedule must reject application shares that do not total 100%');
 assert.ok(mainFertilizer.includes('Calcora does not suggest timing or split percentages'), 'split schedule must not invent agronomic timing or percentages');
-assert.ok(mainFertilizer.includes('Split a calculated plan into user-defined application shares and export a schedule CSV'), 'SoftwareApplication featureList must describe the split schedule accurately');
+assert.ok(mainFertilizer.includes('"@type":"WebPage"'), 'fertilizer calculator must retain WebPage schema after removing unsupported application markup');
+assert.doesNotMatch(mainFertilizer, /"featureList"/, 'WebPage schema must not retain the SoftwareApplication-only featureList property');
 assert.ok(mainFertilizer.includes('Custom split-application schedule using user-defined percentages, with CSV export'), 'visible calculator features must mention the new schedule');
 const mainFertilizerScript = mainFertilizer.split('<script>').at(-1).split('</script>')[0];
 assert.doesNotThrow(() => new Function(mainFertilizerScript), 'main fertilizer calculator JavaScript must parse without syntax errors');

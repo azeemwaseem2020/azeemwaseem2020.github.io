@@ -23,12 +23,12 @@ assert.ok(words >= 450, "page has substantive content");
 const canonical = "https://azeemwaseem2020.github.io/personal-loan-calculator.html";
 assert.ok(page.includes('<link rel="canonical" href="' + canonical + '">'), "self canonical");
 const scripts = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
-const app = scripts.find(x => x["@type"] === "SoftwareApplication");
+const app = scripts.find(x => x["@type"] === "WebPage");
 const faq = scripts.find(x => x["@type"] === "FAQPage");
-assert.ok(app, "SoftwareApplication schema");
+assert.ok(app, "WebPage schema");
 assert.equal(app.author?.name, "Abdul Qadir", "schema author");
 assert.equal(app.dateModified, "2026-12-01", "schema modification date");
-assert.equal(app.offers?.priceCurrency, "PKR", "Pakistan currency in application offer schema");
+assert.ok(!Object.hasOwn(app, "offers"), "WebPage schema must not include application-only offer markup");
 assert.ok(faq?.mainEntity?.some(x => x.name === "Can I use this as a personal loan EMI calculator in Pakistan?"), "FAQ schema matches visible FAQ");
 
 const homepage = readFileSync("index.html", "utf8");

@@ -41,7 +41,7 @@ assert.ok(panelPage.includes('property="og:title" content="Solar Panel Calculato
 assert.match(panelPage, /og:title[^>]+Pakistan/i);
 assert.match(panelPage, /name="description" content="Estimate solar panel count and daily kWh for a Pakistan home/);
 const panelSchemas = [...panelPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
-const panelApp = panelSchemas.find(schema => schema['@type'] === 'SoftwareApplication');
+const panelApp = panelSchemas.find(schema => schema['@type'] === 'WebPage');
 assert.ok(panelApp, 'solar panel SoftwareApplication schema exists');
 assert.equal(panelApp.name, 'Solar Panel Calculator Pakistan | Panel Count | Calcora');
 assert.equal(panelApp.url, 'https://azeemwaseem2020.github.io/solar-panel-calculator.html');
@@ -65,7 +65,7 @@ assert.match(batteryPage, /href="blog-home-solar-load-calculator-usa\.html">US H
 assert.doesNotMatch(batteryPage, /class="calcora-quick-guide"/);
 assert.doesNotMatch(batteryPage, /<h2>Next checks<\/h2>/);
 const batterySchemas = [...batteryPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
-const batteryApp = batterySchemas.find(schema => schema['@type'] === 'SoftwareApplication');
+const batteryApp = batterySchemas.find(schema => schema['@type'] === 'WebPage');
 assert.ok(batteryApp, 'solar battery SoftwareApplication schema exists');
 assert.equal(batteryApp.name, 'Solar Battery Calculator | Backup Time, kWh & Ah | Calcora');
 assert.equal(batteryApp.url, 'https://azeemwaseem2020.github.io/solar-battery-calculator.html');
@@ -80,7 +80,7 @@ assert.ok(solarHub.includes('<title>Solar Calculator Pakistan | Load, Panels, Ba
 assert.ok(solarHub.includes('property="og:title" content="Solar Calculator Pakistan | Load, Panels, Battery & Inverter"'));
 const solarLoadPage = fs.readFileSync(new URL('../solar-load-calculator.html', import.meta.url), 'utf8');
 const loadSchemas = [...solarLoadPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
-const loadApp = loadSchemas.find(schema => schema['@type'] === 'SoftwareApplication');
+const loadApp = loadSchemas.find(schema => schema['@type'] === 'WebPage');
 assert.ok(loadApp, 'solar load SoftwareApplication schema exists');
 assert.equal(loadApp.name, 'Solar Load Calculator Pakistan | Panels & Battery');
 assert.ok(solarLoadPage.includes('<title>Solar Load Calculator Pakistan | Panels &amp; Battery</title>'));
@@ -106,7 +106,7 @@ assert.match(inverterPage, /href="solar-battery-calculator\.html"/);
 assert.doesNotMatch(inverterPage, /http-equiv="refresh"|location\.replace\(/);
 const inverterSchemas = [...inverterPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, raw]) => JSON.parse(raw));
 assert.ok(inverterSchemas.some(schema => schema['@type'] === 'FAQPage' || schema['@graph']?.some(node => node['@type'] === 'FAQPage')), 'inverter calculator FAQ schema exists');
-assert.ok(inverterSchemas.some(schema => schema['@type'] === 'SoftwareApplication' || schema['@graph']?.some(node => node['@type'] === 'SoftwareApplication')), 'inverter calculator application schema exists');
+assert.ok(inverterSchemas.some(schema => schema['@type'] === 'WebPage' || schema['@graph']?.some(node => node['@type'] === 'WebPage')), 'inverter calculator application schema exists');
 assert.match(solarHub, /href="solar-inverter-size-calculator\.html"/);
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 assert.match(sitemap, /<loc>https:\/\/azeemwaseem2020\.github\.io\/solar-inverter-size-calculator\.html<\/loc><lastmod>2026-11-19<\/lastmod>/);
@@ -177,9 +177,9 @@ assert.ok(inverterPage.includes('article:modified_time" content="2026-11-19"'));
 assert.ok(inverterPage.includes('Can I size an inverter using monthly electricity units (kWh) alone?'));
 assert.ok(inverterPage.includes('Is the solar panel array rating the same as inverter output capacity?'));
 const inverterUpdatedSchemas = inverterPage.split('<script type="application/ld+json">').slice(1).map(part => JSON.parse(part.split('</script>')[0]));
-const inverterUpdatedApp = inverterUpdatedSchemas.flatMap(schema => schema['@graph'] || [schema]).find(schema => schema['@type'] === 'SoftwareApplication');
+const inverterUpdatedApp = inverterUpdatedSchemas.flatMap(schema => schema['@graph'] || [schema]).find(schema => schema['@type'] === 'WebPage');
 const inverterUpdatedFaq = inverterUpdatedSchemas.flatMap(schema => schema['@graph'] || [schema]).find(schema => schema['@type'] === 'FAQPage');
-assert.equal(inverterUpdatedApp.offers.priceCurrency, 'PKR');
+assert.equal(inverterUpdatedApp.name, 'Solar Inverter Size Calculator | Calcora');
 assert.equal(inverterUpdatedApp.dateModified, '2026-11-19');
 for (const question of ['Can I size an inverter using monthly electricity units (kWh) alone?','Is the solar panel array rating the same as inverter output capacity?']) {
   assert.ok(inverterUpdatedFaq.mainEntity.some(item => item.name === question), 'inverter FAQ schema missing ' + question);

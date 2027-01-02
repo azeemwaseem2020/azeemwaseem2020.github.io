@@ -113,7 +113,7 @@ console.log('TMR expert-content, metadata and duplication checks: PASS');
 const rationCheck = fs.readFileSync(new URL('tmr-check-my-ration.html', root), 'utf8');
 assert.match(rationCheck, /<meta name="author" content="Abdul Qadir">/, 'Advanced TMR checker must identify the actual author');
 assert.doesNotMatch(rationCheck, /<meta name="author" content="Calcora">/, 'Generic brand name must not replace the named author');
-assert.match(rationCheck, /"priceCurrency":"PKR"/, 'TMR checker price currency should match its Pakistan-focused context');
+assert.match(rationCheck, /"@type":"WebPage"/, 'TMR checker should use descriptive WebPage schema without unsupported app-rating fields');
 assert.match(rationCheck, /property="og:image"/, 'TMR checker should define an Open Graph image');
 assert.match(rationCheck, /name="twitter:card" content="summary_large_image"/, 'TMR checker should use a large social preview card');
 assert.match(rationCheck, /Written and maintained by <a href="abdul-qadir\.html" rel="author">Abdul Qadir<\/a>/, 'TMR checker should display its author');

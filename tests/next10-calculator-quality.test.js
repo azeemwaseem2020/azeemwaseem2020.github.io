@@ -30,14 +30,14 @@ for (const path of pages) {
   let app = false;
   for (const [, raw] of blocks) {
     const schema = JSON.parse(raw.trim());
-    if (schema["@type"] === "WebApplication" || schema["@type"] === "SoftwareApplication") {
+    if (schema["@type"] === "WebPage" || schema["@type"] === "WebApplication" || schema["@type"] === "SoftwareApplication") {
       app = true;
       assert.equal(schema.url, canonical, path + ": schema canonical");
       assert.equal(schema.author?.name, "Abdul Qadir", path + ": schema author");
       assert.equal(schema.dateModified, path === "hours-to-days-calculator.html" ? "2026-10-27" : "2026-10-19", path + ": schema date");
     }
   }
-  assert.ok(app, path + ": WebApplication schema");
+  assert.ok(app, path + ": calculator schema");
   for (const [, script] of html.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/gi)) {
     if (script.trim()) new vm.Script(script, { filename: path });
   }

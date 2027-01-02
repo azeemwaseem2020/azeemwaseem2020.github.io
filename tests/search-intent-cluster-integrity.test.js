@@ -16,8 +16,10 @@ assert.equal(canonical(solarLoad), 'https://azeemwaseem2020.github.io/solar-load
 assert.ok(solarLoad.includes('<title>Solar Load Calculator Pakistan | Panels &amp; Battery</title>'));
 assert.ok(solarLoad.includes('<h1>Solar Load Calculator Pakistan'));
 assert.ok(solarLoad.includes('Use this solar load calculator in Pakistan'));
-const solarApp = jsonLd(solarLoad).find(item => item['@type'] === 'SoftwareApplication');
-assert.equal(solarApp?.name, 'Solar Load Calculator Pakistan | Panels & Battery');
+const solarPage = jsonLd(solarLoad).find(item => item['@type'] === 'WebPage');
+assert.ok(solarPage, 'solar load page keeps semantically appropriate WebPage schema');
+assert.equal(solarPage?.name, 'Solar Load Calculator Pakistan | Panels & Battery');
+assert.ok(!jsonLd(solarLoad).some(item => item['@type'] === 'SoftwareApplication' || item['@type'] === 'WebApplication'), 'no unsupported calculator app schema');
 
 // P1/P5: broad Pakistan solar intent belongs to the hub; US guidance is clearly separated.
 const solarHub = read('solar-calculator-hub.html');

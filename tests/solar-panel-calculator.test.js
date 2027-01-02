@@ -17,7 +17,7 @@ assert.ok(page.includes('name="description" content="Estimate solar panel count 
 assert.ok(page.includes('<h1>Solar Panel Calculator Pakistan — Panel Count & Daily Energy Output</h1>'));
 assert.ok(page.includes('name="twitter:title" content="Solar Panel Calculator Pakistan | Panel Count | Calcora"'));
 assert.ok(page.includes('name="twitter:description" content="Estimate solar panel count and daily kWh for a Pakistan home'));
-const app = schemas.find(schema => schema['@type'] === 'SoftwareApplication');
+const app = schemas.find(schema => schema['@type'] === 'WebPage');
 assert.equal(app?.name, 'Solar Panel Calculator Pakistan | Panel Count | Calcora');
 
 const faq = schemas.find(schema => schema['@type'] === 'FAQPage');
