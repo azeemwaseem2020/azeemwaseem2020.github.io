@@ -98,7 +98,7 @@ for (const mapName of ['sitemap.xml', 'sitemap-pakistan-priority.xml']) {
 }
 assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-calculator-hub.html</loc><lastmod>2026-12-05</lastmod>'));
 // The solar-load page was updated on 2026-12-27; keep this regression aligned with its sitemap date.
-assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-27</lastmod>'));
+assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2027-01-02</lastmod>'));
 
 const keywordMap = read('SEO-KEYWORD-MAP-2026.md');
 for (const phrase of [
