@@ -27,7 +27,7 @@ function collectTypes(value, out = []) {
 
 for (const page of pages) {
   const html = fs.readFileSync(new URL('../' + page, import.meta.url), 'utf8');
-  const blocks = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)];
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert.ok(blocks.length, page + ': JSON-LD should remain present');
   const schemas = blocks.map(([, raw]) => JSON.parse(raw));
   const types = collectTypes(schemas);
