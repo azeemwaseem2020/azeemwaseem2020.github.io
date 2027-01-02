@@ -345,7 +345,7 @@ const primaryFaqSchemas = mainFertilizer.split('<script type="application/ld+jso
   .map(part => JSON.parse(part.split('</script>')[0]));
 const primaryFaq = primaryFaqSchemas.find(schema => schema['@type'] === 'FAQPage');
 assert.ok(primaryFaq, 'primary fertilizer calculator must retain FAQPage schema');
-assert.equal(primaryFaq.mainEntity.length, 4, 'primary fertilizer FAQ schema must contain the four selected visible answers');
+assert.equal(primaryFaq.mainEntity.length, 5, 'primary fertilizer FAQ schema must contain the five selected visible answers');
 const primaryFaqQuestions = [
   'How do I calculate fertilizer per acre?',
   'How do I calculate an NPK fertilizer dose per acre?',
