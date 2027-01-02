@@ -40,7 +40,7 @@ for (const path of ['solar-load-calculator.html', 'solar-panel-calculator.html',
 
 // P2: retain the specific fertilizer calculator and make hub social copy consistent.
 const fertilizer = read('fertilizer-calculator.html');
-assert.ok(fertilizer.includes('<title>Fertilizer Calculator Pakistan | Per Acre, Urea, DAP & NPK</title>'));
+assert.ok(fertilizer.includes('<title>Fertilizer Calculator Pakistan | Urea, DAP & NPK per Acre</title>'));
 assert.equal(canonical(fertilizer), 'https://azeemwaseem2020.github.io/fertilizer-calculator.html');
 const fertilizerHub = read('agriculture-fertilizer-hub.html');
 assert.equal(canonical(fertilizerHub), 'https://azeemwaseem2020.github.io/agriculture-fertilizer-hub.html');
@@ -51,7 +51,7 @@ assert.equal(meta(fertilizerHub, 'twitter:description'), fertilizerDescription);
 
 // P3: keep the EMI head term at the start of the title and match all snippet variants.
 const emi = read('loan-emi-calculator.html');
-assert.ok(emi.includes('<title>EMI Calculator Pakistan | Loan Installment &amp; Markup</title>'));
+assert.ok(emi.includes('<title>Loan EMI Calculator Pakistan | Monthly Installment &amp; Markup</title>'));
 const emiDescription = meta(emi, 'description');
 assert.ok(emiDescription.includes('Pakistan loan EMI in PKR'));
 assert.equal(meta(emi, 'og:description', 'property'), emiDescription);

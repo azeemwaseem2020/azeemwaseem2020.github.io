@@ -86,8 +86,8 @@ assert.match(hub, /id="crop-specific-fertilizer-planning"/, 'hub must expose the
 for (const [filename] of cropGuides) assert.ok(hub.includes('href="' + filename + '"'), 'hub must link to ' + filename);
 
 const primary = fs.readFileSync(new URL('fertilizer-calculator.html', root), 'utf8');
-assert.ok(primary.includes('<title>Fertilizer Calculator Pakistan | Per Acre, Urea, DAP & NPK</title>'), 'main fertilizer title should match per-acre and product calculation intent');
-assert.ok(primary.includes('<meta name="description" content="Calculate fertilizer per acre or hectare in Pakistan. Convert NPK targets into Urea, DAP, MOP, 50 kg bags and estimated cost using product grades.">'), 'main fertilizer snippet should state the nutrient, area and product conversion task');
+assert.ok(primary.includes('<title>Fertilizer Calculator Pakistan | Urea, DAP & NPK per Acre</title>'), 'main fertilizer title should match per-acre and product calculation intent');
+assert.ok(primary.includes('<meta name="description" content="Calculate fertilizer per acre or hectare in Pakistan. Convert a documented NPK target into Urea, DAP and MOP product kg, 50 kg bags and estimated cost.">'), 'main fertilizer snippet should state the nutrient, area and product conversion task');
 assert.doesNotMatch(primary, /<h2>Transparency &amp; methodology<\/h2>/i, 'remove generic duplicate transparency section');
 assert.doesNotMatch(primary, /<h2>Accuracy and safety note<\/h2>/i, 'avoid repeating the same application caveat');
 assert.match(primary, /id="fertilizer-calculation-transparency"/, 'retain the specific fertilizer input and soil-context explanation');
@@ -267,8 +267,8 @@ const mainFertilizerScript = mainFertilizer.split('<script>').at(-1).split('</sc
 assert.doesNotThrow(() => new Function(mainFertilizerScript), 'main fertilizer calculator JavaScript must parse without syntax errors');
 assert.ok(Math.abs(100 * 0.30 - 30) < 1e-9 && Math.abs(100 * 0.70 - 70) < 1e-9, '30/70 split schedule must preserve the total product quantity');
 assert.ok(Math.abs(30 * 0.46 - 13.8) < 1e-9 && Math.abs(70 * 0.46 - 32.2) < 1e-9, 'split schedule must preserve nutrient contribution from a 46% N product');
-assert.match(mainFertilizer, /Last updated:<\/strong> December 1, 2026/);
-assert.match(mainFertilizer, /article:modified_time" content="2026-12-01"/);
+assert.match(mainFertilizer, /Last updated:<\/strong> January 2, 2027/);
+assert.match(mainFertilizer, /article:modified_time" content="2027-01-02"/);
 console.log('Main fertilizer split schedule, validation, export, formula and freshness checks: PASS');
 assert.match(mainFertilizer, /function optimizeCostPlan\(\)/, 'target planner must include an explicit cost-aware solver');
 assert.match(mainFertilizer, /function solveLinearSystem\(matrix,vector\)/, 'optimizer must solve candidate nutrient-balance equations');
@@ -360,8 +360,8 @@ for (const question of primaryFaqQuestions) {
 }
 assert.ok(mainFertilizer.includes('20 ÷ 0.46 = about 43.48 kg of product per acre'));
 assert.ok(mainFertilizer.includes('28% nitrogen, 0% phosphate'));
-assert.ok(mainFertilizer.includes('Last updated:</strong> December 1, 2026'));
-assert.ok(mainFertilizer.includes('article:modified_time" content="2026-12-01"'));
+assert.ok(mainFertilizer.includes('Last updated:</strong> January 2, 2027'));
+assert.ok(mainFertilizer.includes('article:modified_time" content="2027-01-02"'));
 assert.ok(primaryFaq.mainEntity.every(item => mainFertilizer.includes(item.acceptedAnswer.text)), 'every FAQ schema answer must also be visible on the page');
 console.log('Fertilizer organic-search FAQ and schema alignment checks: PASS');
 
