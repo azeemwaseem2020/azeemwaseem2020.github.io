@@ -43,7 +43,7 @@ assert.match(html, /article:modified_time" content="2027-01-02"/,
   'Open Graph modified time must match the latest page revision');
 
 const zakat = fs.readFileSync(new URL('../zakat-calculator.html', import.meta.url), 'utf8');
-assert.match(zakat, /<h1>Zakat Calculator Pakistan — Nisab &amp; 2\.5% Estimate<\/h1>/,
+assert.match(zakat, /<h1>Zakat Calculator Pakistan — Nisab & 2\.5% Estimate<\/h1>/,
   'Zakat page should not label a prior-year Nisab as the current-year default');
 assert.match(zakat, /id="nisab"[^>]*value="503529"/,
   'Zakat page must prefill the requested PKR 503,529 reference');
