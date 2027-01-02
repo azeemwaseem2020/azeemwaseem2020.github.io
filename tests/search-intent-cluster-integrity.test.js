@@ -17,7 +17,7 @@ assert.ok(solarLoad.includes('<title>Solar Load Calculator Pakistan | Panels &am
 assert.ok(solarLoad.includes('<h1>Solar Load Calculator Pakistan'));
 assert.ok(solarLoad.includes('Use this solar load calculator in Pakistan'));
 const solarApp = jsonLd(solarLoad).find(item => item['@type'] === 'SoftwareApplication');
-assert.equal(solarApp?.name, 'Solar Load Calculator Pakistan | System Size, Panels & Battery');
+assert.equal(solarApp?.name, 'Solar Load Calculator Pakistan | Panels & Battery');
 
 // P1/P5: broad Pakistan solar intent belongs to the hub; US guidance is clearly separated.
 const solarHub = read('solar-calculator-hub.html');
