@@ -13,11 +13,11 @@ const jsonLd = html => [...html.matchAll(/<script type="application\/ld\+json">(
 // P1: the exact GSC query "solar load calculator" gets a clear page-level owner.
 const solarLoad = read('solar-load-calculator.html');
 assert.equal(canonical(solarLoad), 'https://azeemwaseem2020.github.io/solar-load-calculator.html');
-assert.ok(solarLoad.includes('<title>Solar Load Calculator Pakistan | System Size, Panels &amp; Battery</title>'));
+assert.ok(solarLoad.includes('<title>Solar Load Calculator Pakistan | Panels &amp; Battery</title>'));
 assert.ok(solarLoad.includes('<h1>Solar Load Calculator Pakistan'));
 assert.ok(solarLoad.includes('Use this solar load calculator in Pakistan'));
 const solarApp = jsonLd(solarLoad).find(item => item['@type'] === 'SoftwareApplication');
-assert.equal(solarApp?.name, 'Solar Load Calculator Pakistan | System Size, Panels & Battery');
+assert.equal(solarApp?.name, 'Solar Load Calculator Pakistan | Panels & Battery');
 
 // P1/P5: broad Pakistan solar intent belongs to the hub; US guidance is clearly separated.
 const solarHub = read('solar-calculator-hub.html');
@@ -98,7 +98,7 @@ for (const mapName of ['sitemap.xml', 'sitemap-pakistan-priority.xml']) {
 }
 assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-calculator-hub.html</loc><lastmod>2026-12-05</lastmod>'));
 // The solar-load page was updated on 2026-12-27; keep this regression aligned with its sitemap date.
-assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2026-12-27</lastmod>'));
+assert.ok(read('sitemap.xml').includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2027-01-02</lastmod>'));
 
 const keywordMap = read('SEO-KEYWORD-MAP-2026.md');
 for (const phrase of [
