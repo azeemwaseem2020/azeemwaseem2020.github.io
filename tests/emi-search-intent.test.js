@@ -20,7 +20,7 @@ assert.ok(description.length >= 120 && description.length <= 165,
   `Description length outside 120–165: ${description.length}`);
 
 assert.match(html, /property=\"og:description\" content=\"Calculate a Pakistan loan EMI in PKR/);
-assert.match(html, /name=\"twitter:description\" content=\"Calculate your loan EMI in Pakistan in PKR/);
+assert.match(html, /name=\"twitter:description\" content=\"Calculate a Pakistan loan EMI in PKR/);
 assert.ok(html.indexOf('<p class="quick-answer">') < html.indexOf('<section class="calculator-card">'), 'EMI quick answer should appear before the calculator');
 assert.ok(html.indexOf('<section class="calculator-card">') < html.indexOf('<section class="page-trust"'), 'EMI calculator should appear before trust details');
 assert.match(html, /PKR 2,224\.44/);
