@@ -30,9 +30,9 @@ assert.match(html, /Check inverter continuous output and surge rating\/duration/
 
 const guide = fs.readFileSync(new URL('../blog-home-solar-load-calculator-usa.html', import.meta.url), 'utf8');
 assert.match(guide, /Use the electric bill without confusing energy and peak demand/);
-assert.match(guide, /https:\/\/pvwatts\.nrel\.gov\//);
-assert.match(guide, /https:\/\/sam\.nrel\.gov\/photovoltaic/);
-assert.doesNotMatch(guide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
+assert.match(guide, /https:\/\/pvwatts\.nlr\.gov\//);
+assert.match(guide, /https:\/\/sam\.nlr\.gov\/photovoltaic/);
+assert.doesNotMatch(guide, /https:\/\/(?:pvwatts|sam)\.nrel\.gov/);
 assert.match(guide, /Monthly kWh divided by the number of days in that billing period/);
 
 const panelPage = fs.readFileSync(new URL('../solar-panel-calculator.html', import.meta.url), 'utf8');
@@ -46,9 +46,9 @@ assert.ok(panelApp, 'solar panel SoftwareApplication schema exists');
 assert.equal(panelApp.name, 'Solar Panel Calculator Pakistan | Panel Count | Calcora');
 assert.equal(panelApp.url, 'https://azeemwaseem2020.github.io/solar-panel-calculator.html');
 assert.match(panelPage, /Last updated: 2 December 2026/);
-assert.match(panelPage, /https:\/\/pvwatts\.nrel\.gov\//);
-assert.match(panelPage, /https:\/\/sam\.nrel\.gov\/photovoltaic/);
-assert.doesNotMatch(panelPage, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
+assert.match(panelPage, /https:\/\/pvwatts\.nlr\.gov\//);
+assert.match(panelPage, /https:\/\/sam\.nlr\.gov\/photovoltaic/);
+assert.doesNotMatch(panelPage, /https:\/\/(?:pvwatts|sam)\.nrel\.gov/);
 assert.doesNotMatch(panelPage, /id="calcora-search-guide"/);
 assert.doesNotMatch(panelPage, /class="calcora-quick-guide"/);
 const batteryPage = fs.readFileSync(new URL('../solar-battery-calculator.html', import.meta.url), 'utf8');
@@ -88,9 +88,9 @@ assert.ok(solarLoadPage.includes('name="description" content="Use this solar loa
 assert.match(solarLoadPage, /https:\/\/globalsolaratlas\.info\//);
 assert.match(solarLoadPage, /Pakistan solar irradiation and PV-potential map data/);
 assert.doesNotMatch(solarLoadPage, /preliminary US home planning/);
-assert.doesNotMatch(solarLoadPage, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
-assert.match(solarLoadPage, /https:\/\/pvwatts\.nrel\.gov\//);
-assert.match(solarLoadPage, /https:\/\/sam\.nrel\.gov\/photovoltaic/);
+assert.doesNotMatch(solarLoadPage, /https:\/\/(?:pvwatts|sam)\.nrel\.gov/);
+assert.match(solarLoadPage, /https:\/\/pvwatts\.nlr\.gov\//);
+assert.match(solarLoadPage, /https:\/\/sam\.nlr\.gov\/photovoltaic/);
 const inverterPage = fs.readFileSync(new URL('../solar-inverter-size-calculator.html', import.meta.url), 'utf8');
 assert.ok(inverterPage.includes('<title>Solar Inverter Size Calculator: W, kW, VA & Surge | Calcora</title>'));
 assert.match(inverterPage, /<link rel="canonical" href="https:\/\/azeemwaseem2020\.github\.io\/solar-inverter-size-calculator\.html"/);
@@ -113,9 +113,9 @@ assert.match(sitemap, /<loc>https:\/\/azeemwaseem2020\.github\.io\/solar-inverte
 assert.ok(sitemap.includes('<loc>https://azeemwaseem2020.github.io/solar-load-calculator.html</loc><lastmod>2027-01-02</lastmod>'));
 const inverterGuide = fs.readFileSync(new URL('../blog-solar-inverter-size-calculator.html', import.meta.url), 'utf8');
 assert.match(inverterGuide, /property="og:title" content="Solar Inverter Sizing Guide: kW, kVA &amp; Surge \| Calcora"/);
-assert.doesNotMatch(inverterGuide, /https:\/\/(?:pvwatts|sam)\.nlr\.gov/);
-assert.match(inverterGuide, /https:\/\/pvwatts\.nrel\.gov\//);
-assert.match(inverterGuide, /https:\/\/sam\.nrel\.gov\/photovoltaic/);
+assert.doesNotMatch(inverterGuide, /https:\/\/(?:pvwatts|sam)\.nrel\.gov/);
+assert.match(inverterGuide, /https:\/\/pvwatts\.nlr\.gov\//);
+assert.match(inverterGuide, /https:\/\/sam\.nlr\.gov\/photovoltaic/);
 
 assert.match(solarLoadPage, /id="pv-sensitivity"[^>]*aria-labelledby="pv-sensitivity-title"/);
 assert.match(solarLoadPage, /id="lowSun" type="number" value="3\.5" min="0\.1" max="12"/);
