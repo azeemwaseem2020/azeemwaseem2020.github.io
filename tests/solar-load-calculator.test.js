@@ -83,7 +83,7 @@ const loadSchemas = [...solarLoadPage.matchAll(/<script type="application\/ld\+j
 const loadApp = loadSchemas.find(schema => schema['@type'] === 'SoftwareApplication');
 assert.ok(loadApp, 'solar load SoftwareApplication schema exists');
 assert.equal(loadApp.name, 'Solar Load Calculator Pakistan | Panels & Battery');
-assert.ok(solarLoadPage.includes('<title>Solar Load Calculator Pakistan | System Size, Panels &amp; Battery</title>'));
+assert.ok(solarLoadPage.includes('<title>Solar Load Calculator Pakistan | Panels &amp; Battery</title>'));
 assert.ok(solarLoadPage.includes('name="description" content="Use this solar load calculator in Pakistan to estimate daily kWh from bill units or appliances, then size panels, battery backup and inverter capacity."'));
 assert.match(solarLoadPage, /https:\/\/globalsolaratlas\.info\//);
 assert.match(solarLoadPage, /Pakistan solar irradiation and PV-potential map data/);
