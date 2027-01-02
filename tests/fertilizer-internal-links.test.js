@@ -260,7 +260,8 @@ assert.ok(mainFertilizer.includes('id="buildSplitSchedule"'), 'split schedule mu
 assert.ok(mainFertilizer.includes('id="exportSplitSchedule"'), 'split schedule must support CSV export');
 assert.ok(mainFertilizer.includes('must total 100%'), 'split schedule must reject application shares that do not total 100%');
 assert.ok(mainFertilizer.includes('Calcora does not suggest timing or split percentages'), 'split schedule must not invent agronomic timing or percentages');
-assert.ok(mainFertilizer.includes('Split a calculated plan into user-defined application shares and export a schedule CSV'), 'SoftwareApplication featureList must describe the split schedule accurately');
+assert.ok(mainFertilizer.includes('"@type":"WebPage"'), 'fertilizer calculator must retain WebPage schema after removing unsupported application markup');
+assert.doesNotMatch(mainFertilizer, /"featureList"/, 'WebPage schema must not retain the SoftwareApplication-only featureList property');
 assert.ok(mainFertilizer.includes('Custom split-application schedule using user-defined percentages, with CSV export'), 'visible calculator features must mention the new schedule');
 const mainFertilizerScript = mainFertilizer.split('<script>').at(-1).split('</script>')[0];
 assert.doesNotThrow(() => new Function(mainFertilizerScript), 'main fertilizer calculator JavaScript must parse without syntax errors');
