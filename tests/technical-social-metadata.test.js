@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const duplicateCleanupPages = ['faq.html','ideal-weight-calculator.html','kinematics-calculator.html','lens-formula-calculator.html','margin-calculator.html','photon-energy-calculator.html','potential-energy-calculator.html','resistance-calculator.html','work-calculator.html'];
 const priorityPages = ['z-score-calculator.html','roi-calculator.html','apy-calculator.html','finance-charge-calculator.html','investment-calculator.html','protein-calculator.html','price-per-square-foot-calculator.html','cone-volume-calculator.html','percent-error-calculator.html','break-even-calculator.html','prime-number-calculator.html'];
-function metaTags(html) { return [...html.matchAll(/<meta\\b[^>]*>/gi)].map(m => m[0]); }
+function metaTags(html) { return [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => m[0]); }
 function attribute(tag, name) {
   const m = tag.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'));
   return m ? m[1].trim() : '';
