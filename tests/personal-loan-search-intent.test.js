@@ -28,7 +28,7 @@ const faq = scripts.find(x => x["@type"] === "FAQPage");
 assert.ok(app, "WebPage schema");
 assert.equal(app.author?.name, "Abdul Qadir", "schema author");
 assert.equal(app.dateModified, "2026-12-01", "schema modification date");
-assert.doesNotHaveProperty(app, "offers", "WebPage schema must not include application-only offer markup");
+assert.ok(!Object.hasOwn(app, "offers"), "WebPage schema must not include application-only offer markup");
 assert.ok(faq?.mainEntity?.some(x => x.name === "Can I use this as a personal loan EMI calculator in Pakistan?"), "FAQ schema matches visible FAQ");
 
 const homepage = readFileSync("index.html", "utf8");
