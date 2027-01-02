@@ -37,13 +37,13 @@ assert.match(html, /A Finance Bill is useful background but is not[\s\S]{0,100}s
   'Must distinguish a Finance Bill from enacted legislation');
 assert.match(html, /Official source set reviewed December 27, 2026\./,
   'Must display the current official-source review date');
-assert.match(html, /"dateModified":"2026-12-27"/,
+assert.match(html, /"dateModified":"2027-01-02"/,
   'Structured data dateModified must match the latest page revision');
-assert.match(html, /article:modified_time" content="2026-12-27"/,
+assert.match(html, /article:modified_time" content="2027-01-02"/,
   'Open Graph modified time must match the latest page revision');
 
 const zakat = fs.readFileSync(new URL('../zakat-calculator.html', import.meta.url), 'utf8');
-assert.match(zakat, /<h1>Pakistan Zakat Calculator — Nisab &amp; 2\.5% Estimate<\/h1>/,
+assert.match(zakat, /<h1>Zakat Calculator Pakistan — Nisab &amp; 2\.5% Estimate<\/h1>/,
   'Zakat page should not label a prior-year Nisab as the current-year default');
 assert.match(zakat, /id="nisab"[^>]*value="503529"/,
   'Zakat page must prefill the requested PKR 503,529 reference');
@@ -81,9 +81,9 @@ assert.match(zakat, /validMoneyInput/,
   'Zakat calculator must reject blank, negative and non-numeric money inputs instead of silently converting them to zero');
 assert.match(zakat, /Enter a positive Nisab threshold/,
   'Zakat calculation must require a positive user-confirmed Nisab');
-assert.match(zakat, /"dateModified":"2026-10-27"/,
+assert.match(zakat, /"dateModified":"2027-01-02"/,
   'Zakat structured-data revision date must match the current page revision');
-assert.match(zakat, /article:modified_time" content="2026-10-27"/,
+assert.match(zakat, /article:modified_time" content="2027-01-02"/,
   'Zakat Open Graph modified time must match the current page revision');
 
 const emi = fs.readFileSync(new URL('../loan-emi-calculator.html', import.meta.url), 'utf8');
@@ -137,8 +137,8 @@ assert.match(methodology, /do not prove exhaustive correctness/,
 const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 const prioritySitemap = fs.readFileSync(new URL('../sitemap-pakistan-priority.xml', import.meta.url), 'utf8');
 for (const map of [sitemap, prioritySitemap]) {
-  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/zakat-calculator\.html<\/loc><lastmod>2026-10-27<\/lastmod>/,
-    'Both sitemaps must record the 27 October Zakat page revision date');
+  assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/zakat-calculator\.html<\/loc><lastmod>2027-01-02<\/lastmod>/,
+    'Both sitemaps must record the 2 January 2027 Zakat page revision date');
   assert.match(map, /<loc>https:\/\/azeemwaseem2020\.github\.io\/loan-emi-calculator\.html<\/loc><lastmod>2026-12-27<\/lastmod>/,
     'Both sitemaps must record the 5 December EMI page revision date');
 }
